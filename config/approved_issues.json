@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+      "image_id": "sha256:8c3e3a3b9bc22d51c79424211e1e4e659d753b2f5eb6e434abf1a334dd7ef252",
+      "runner": "pytest_standalone_v1"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7373",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+      "image_id": "sha256:0e5b13193f2da19007126d1828b7da0de608aea304caaee24c5014276451a8e0",
+      "runner": "pytest_standalone_v1"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+      "image_id": "sha256:366912c016c578c45662a842d305fbd94ab8e7b5ccc6328fab388d4e7dda66d8",
+      "runner": "pytest_standalone_v1"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+      "image_id": "sha256:c190b1e0539cef0e292e5c6e6219734f298d1bdee17189e497c5b116d8c0ca7f",
+      "runner": "pytest_standalone_v1"
+    }
+  ]
+}

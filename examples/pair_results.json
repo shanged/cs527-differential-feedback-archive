@@ -1,0 +1,21 @@
+{
+  "instance_id": "demo__project-1",
+  "iteration": 1,
+  "target": {
+    "name": "test_zero_is_rejected",
+    "outcome": "failed",
+    "exit_code": 1,
+    "stdout": "AssertionError: zero was accepted",
+    "stderr": "",
+    "duration_seconds": 0.12
+  },
+  "control": {
+    "name": "test_positive_is_accepted",
+    "outcome": "passed",
+    "exit_code": 0,
+    "stdout": "1 passed in 0.10s",
+    "stderr": "",
+    "duration_seconds": 0.1
+  }
+}
+

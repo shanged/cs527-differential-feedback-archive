@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated single reproduction test",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target_test", "expected_buggy_behavior"],
+  "properties": {
+    "target_test": {"type": "string", "minLength": 1},
+    "expected_buggy_behavior": {"type": "string", "minLength": 1}
+  }
+}

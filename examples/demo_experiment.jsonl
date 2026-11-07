@@ -1,0 +1,5 @@
+{"instance_id":"demo-1","configuration":"baseline","generation_accepted":true,"buggy_outcome":"failed","fixed_outcome":"failed","attempts":3,"runtime_seconds":12.0,"input_tokens":1000,"output_tokens":300,"estimated_cost_usd":0.01}
+{"instance_id":"demo-1","configuration":"differential","generation_accepted":true,"buggy_outcome":"failed","fixed_outcome":"passed","attempts":2,"runtime_seconds":14.0,"input_tokens":1200,"output_tokens":400,"estimated_cost_usd":0.013,"control_applicable":true}
+{"instance_id":"demo-2","configuration":"baseline","generation_accepted":true,"buggy_outcome":"failed","fixed_outcome":"passed","attempts":1,"runtime_seconds":5.0,"input_tokens":500,"output_tokens":150,"estimated_cost_usd":0.005}
+{"instance_id":"demo-2","configuration":"differential","generation_accepted":false,"buggy_outcome":"passed","fixed_outcome":null,"attempts":3,"runtime_seconds":16.0,"input_tokens":1700,"output_tokens":500,"estimated_cost_usd":0.018,"control_applicable":false}
+

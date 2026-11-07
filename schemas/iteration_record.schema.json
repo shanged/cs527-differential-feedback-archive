@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Differential-feedback iteration record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "instance_id",
+    "configuration",
+    "iteration",
+    "buggy_revision",
+    "model",
+    "target",
+    "control",
+    "decision"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "instance_id": { "type": "string" },
+    "configuration": { "enum": ["baseline", "differential"] },
+    "iteration": { "type": "integer", "minimum": 1 },
+    "buggy_revision": { "type": "string" },
+    "model": { "type": "string" },
+    "prompt_hash": { "type": "string" },
+    "response_hash": { "type": "string" },
+    "target": { "$ref": "#/$defs/execution" },
+    "control": {
+      "oneOf": [
+        { "$ref": "#/$defs/execution" },
+        { "type": "null" }
+      ]
+    },
+    "decision": { "type": "string" },
+    "input_tokens": { "type": "integer", "minimum": 0 },
+    "output_tokens": { "type": "integer", "minimum": 0 },
+    "estimated_cost_usd": { "type": "number", "minimum": 0 }
+  },
+  "$defs": {
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "outcome", "exit_code", "duration_seconds"],
+      "properties": {
+        "name": { "type": "string" },
+        "outcome": { "enum": ["passed", "failed", "skipped", "error", "timeout"] },
+        "exit_code": { "type": "integer" },
+        "stdout": { "type": "string" },
+        "stderr": { "type": "string" },
+        "duration_seconds": { "type": "number", "minimum": 0 },
+        "failure_signature": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,10 @@
+{
+  "target_test": "import pytest\n\ndef require_positive(value):\n    if value < 0:\n        raise ValueError('value must be positive')\n    return value\n\ndef test_zero_is_rejected():\n    with pytest.raises(ValueError):\n        require_positive(0)\n",
+  "control_test": "import pytest\n\ndef require_positive(value):\n    if value < 0:\n        raise ValueError('value must be positive')\n    return value\n\ndef test_positive_is_accepted():\n    assert require_positive(1) == 1\n",
+  "intended_delta": "The target supplies boundary value zero and expects rejection; the control supplies valid positive value one and expects acceptance.",
+  "expected_buggy_behavior": {
+    "target": "Fails because the buggy implementation accepts zero.",
+    "control": "Passes because positive one remains valid."
+  }
+}
+

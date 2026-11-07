@@ -1,0 +1,24 @@
+You are generating a Python regression test pair for a reported software bug.
+
+Inputs you will receive:
+- the issue report;
+- the buggy revision's repository guidance;
+- selected source files and nearby tests;
+- the required test framework and insertion location.
+
+Generate exactly two tests:
+
+1. `target_test`: contains the condition that you believe triggers the reported bug. It should fail on the buggy revision for the behavior described in the issue.
+2. `control_test`: changes only that triggering condition. It should use the same imports, setup, fixtures, tested operation, and oracle structure, but should pass on the buggy revision.
+
+Constraints:
+- Do not use or speculate about the official fix.
+- Do not access the network, clock, randomness, or external services.
+- Keep both tests deterministic and independently runnable.
+- The control is diagnostic evidence, not the final delivered test.
+- Make the target/control difference as small and explicit as possible.
+- Do not weaken the control by deleting the assertion or avoiding the tested operation.
+- Return JSON only, conforming to the provided schema.
+
+The `intended_delta` must state the one semantic condition changed between the target and control. The `expected_buggy_behavior` fields must briefly state why target should fail and control should pass on the buggy revision.
+

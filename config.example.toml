@@ -1,0 +1,36 @@
+[experiment]
+configuration = "differential"
+max_iterations = 3
+timeout_seconds = 300
+seed = 527
+
+[budget]
+# These settings are for the future iterative experiment controller. The
+# current generate-one command takes explicit CLI limits and does not read this
+# file. It checks a local estimate before its single request, then records
+# provider token usage when returned.
+max_calls_per_issue = 3
+max_input_tokens_per_issue = 30000
+max_output_tokens_per_issue = 6000
+max_cost_usd_per_issue = 0.50
+
+[midterm_one_issue]
+# Design target for the mock-tested controller, not an active CLI setting.
+# One initial proposal plus at most three revisions = four model calls.
+# No model call or generated-test execution is connected to this controller yet.
+max_revisions = 3
+max_calls = 4
+
+[model]
+name = "replace-with-model-name"
+temperature = 0
+
+[dataset]
+name = "SWT-bench_Lite"
+instance_ids = []
+
+[paths]
+# Keep fixed-revision evaluation outputs separate from generation artifacts.
+generation_output_dir = "runs/generation"
+evaluation_output_dir = "runs/fixed-evaluation"
+
