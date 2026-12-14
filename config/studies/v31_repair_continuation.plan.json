@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v31_repair_continuation",
+  "validation_profile": "v31",
+  "instance_ids": [
+    "pytest-dev__pytest-7168"
+  ],
+  "input_bundle_sha256": "3d9dff0df8a41a185a9a7b88b58dcb2087014747062e466f638fa191445b8f7c"
+}

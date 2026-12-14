@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "study_id": "v3_oracle_probe",
+  "validation_profile": "v3",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-baseline-v3-20261113T005745Z-770422b6.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-fixed-20261113T005748Z-ec8ea83d.jsonl",
+        "source_run_sha256": "69b7d6c21376afb80b8c4b7ed5464894d799aecdd0f514ae2904a916f8695b06",
+        "result_sha256": "353561bc9bd351f67348ceb1ad5072a5715b8f3ac1435728c874de41dd5b5982"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-run-v3-20261113T005825Z-24c7e4c6.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-fixed-20261113T005828Z-1214ce8f.jsonl",
+        "source_run_sha256": "f51929db94ccc51d8aa5301a15366fbb9d110e4535d2e66e6db136d3a5b4cf19",
+        "result_sha256": "31ac8610c7d5a0be5bc7ba076183fde4c6bf006c784c332c58c842fda2516269"
+      }
+    }
+  ]
+}

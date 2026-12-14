@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "client_date": "2026-11-23",
+  "purpose": "Supplementary post-generation diagnostic of candidate availability versus acceptance. No change to the frozen generation protocol, limits, source prefixes, model or acceptance.",
+  "generation_started_sha256": "54f28993e892683a52143f17c57701b3a11b5c1201d1a024f7ef2b953ab109ae",
+  "generation_complete_at_declaration": false,
+  "sealed_run_lineages_at_declaration": 13,
+  "selection": "ALL distinct issue/target-source hashes from locally valid generation events that actually executed and produced target outcome failed with exit code 1, across both arms and ALL three resource tiers; no selection by review verdict or favorable fixed result. Static rejects and nonfailed targets are excluded.",
+  "fixed_policy": "Run once per distinct target after the ENTIRE generation phase completes and raw responses/settlements are authenticated. Reuse an exact matching fixed execution from the declared accepted-target fixed phase. Pinned official patch and fixed-source guard; no model receives any patch/outcome. Preserve failed/inconclusive cases.",
+  "interpretation": "Fixed-pass of a rejected target is candidate-availability evidence, NOT acceptance, export, primary success credit or independent semantic quality ground truth. Report observation/control/review/terminal paths alongside it.",
+  "api_requests_sent": 0,
+  "primary_success_credit": false
+}

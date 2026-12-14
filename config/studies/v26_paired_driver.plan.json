@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v26_paired_driver",
+  "validation_profile": "v26",
+  "instance_ids": [
+    "pytest-dev__pytest-7168"
+  ],
+  "input_bundle_sha256": "0f45e16d5f54cb27a62d6c7be817d9f4d5d8cfc5ce3ad5bd3d00abf072bfdbad"
+}

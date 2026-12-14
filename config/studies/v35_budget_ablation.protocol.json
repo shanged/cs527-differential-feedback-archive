@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "purpose": "Matched-arm three-tier development resource ablation on the same eight development issues and frozen V30 initial drafts. Shared responses only for byte-identical requests across conditions; all logical calls and reused usage count toward each run. Not independent replication, fresh cohort evidence, or changes to primary scores.",
+  "source_manifest": "config/studies/v30_v29_broader_development.json",
+  "source_manifest_sha256": "dbe78de51fe0758efa87e1badc80b5dddce997d69f1fc5d7f48af8f04a17c565",
+  "tier_order": [
+    "standard",
+    "input",
+    "expanded"
+  ],
+  "budgets": {
+    "standard": {
+      "calls": 4,
+      "input": 60000,
+      "output": 16000,
+      "usd": 0.05
+    },
+    "input": {
+      "calls": 4,
+      "input": 120000,
+      "output": 16000,
+      "usd": 0.05
+    },
+    "expanded": {
+      "calls": 8,
+      "input": 120000,
+      "output": 32000,
+      "usd": 0.1
+    }
+  },
+  "maximum_new_calls": 208,
+  "maximum_reserved_usd": 3.2,
+  "active_ledger_guards": {
+    "calls": 1000,
+    "usd": 5
+  },
+  "review_policy": "Same concise review contract in every condition and both arms. Same model, initial/revision prompt bytes, source context, acceptance checks, per-call limits and runner. Revision/checkpoint scheduling responds normally to available resources.",
+  "sharing": "Reuse each historical initial response/observation; preserve its first event exactly. New identical wire requests share earliest eligible response across conditions, never repeat a response ID within a run. Newly generated candidates execute freshly.",
+  "fixed_phase": "After ALL generation ends, hash-freeze/re-audit all accepted branches against settled raw provider records, then run each distinct accepted target once on the pinned official fix and share only exact issue/source hash matches across conditions. No fixed outcomes or patches enter any model request. Preserve every negative/inconclusive result.",
+  "analysis": [
+    "strict acceptance and guarded fixed fail-pass by tier and arm",
+    "baseline/paired logical generation/review calls and measured actual cost",
+    "per-issue budget recovery, regression, repeated static/executable failures and reviewer vetoes",
+    "resource limitation versus unresolved control/oracle/setup failures; do not equate terminal budget labels with useful candidate quality"
+  ],
+  "no_retries": "One declared run per issue/arm/tier; failures retained; no alternate source prefix or model resampling to improve outcomes."
+}

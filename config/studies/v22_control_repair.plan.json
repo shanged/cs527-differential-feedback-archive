@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v22_control_repair",
+  "validation_profile": "v22",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "066cb9666260f29ceedc1d242cde458de074aa930e25ee04c9e23ca7f948a755"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v15_quote_contract_development",
+  "validation_profile": "v15",
+  "instance_ids": [
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "b65eba83794e3fcdb04deca4a53415db5ba0a2babc8c9c1d8e34fed5c99768af"
+}

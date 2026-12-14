@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "study_id": "v13_revision_development",
+  "validation_profile": "v13",
+  "input_bundle_sha256": "7d8ef224939eadb3fbd1ac8d7c399df99862534888087c2e3aac9108e9e9a720",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-5692",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-baseline-v13-20261120T005827Z-aa236b20.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-fixed-20261120T005832Z-5880439c.jsonl",
+        "source_run_sha256": "1d7e56741c9298dd5fec25e732334aed37e75fa33901048229920227a883c76b",
+        "result_sha256": "f8da4ede7e1429a10e68ada44b6379e0a6e7f50638219fca1608f000ea0c9a95"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-run-v13-20261120T005920Z-81ed284d.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-ea72bed8ba2b19f3.jsonl",
+        "source_run_sha256": "ea72bed8ba2b19f359a3a7932e4d92e102d177c5e715b759e47d16887c7a1020",
+        "result_sha256": "16eb42f832b9507b2cefa9b59588ecd835b49d4aec7e14a4d25e127b566b4174"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-8365-baseline-v13-20261120T010008Z-ee0ce025.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-8365-fixed-20261120T010011Z-33be7914.jsonl",
+        "source_run_sha256": "b9af9904e5b7dabcaf4c9515c6dc62d1125fce2280a3c7610e7450daba4a10e1",
+        "result_sha256": "939c42730863b8479473140e4f72536d70000d852a0edb2936a6e7d9ac8c1b50"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-8365-run-v13-20261120T005946Z-12211ed7.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-8365-fixed-20261120T005949Z-188c3ad9.jsonl",
+        "source_run_sha256": "bd7c82f810e810ed37fb77e653b30bd34e6ca8765da6c18576a419d6a4d7f244",
+        "result_sha256": "4853476ab64cbd8efaee032ae2ac236f22250063b00ccddd63adfcf2d5ab2995"
+      }
+    }
+  ]
+}

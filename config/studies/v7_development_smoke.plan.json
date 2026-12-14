@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v7_development_smoke",
+  "validation_profile": "v7",
+  "instance_ids": [
+    "pytest-dev__pytest-7432"
+  ],
+  "input_bundle_sha256": "e664ef22cca7390a4a391badf95535c4a50baba51a7493df427aef0e3387ec2d"
+}

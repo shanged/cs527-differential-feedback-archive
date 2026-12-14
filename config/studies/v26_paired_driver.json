@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "study_id": "v26_paired_driver",
+  "validation_profile": "v26",
+  "input_bundle_sha256": "0f45e16d5f54cb27a62d6c7be817d9f4d5d8cfc5ce3ad5bd3d00abf072bfdbad",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-baseline-v26-20261123T170208Z-bc2f62a3.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-e322837faa3164ec.jsonl",
+        "source_run_sha256": "e322837faa3164ec6c6e750c83e093b8b63cf759de0e2e6af007dedbafbf3085",
+        "result_sha256": "518ad62641c4e58aa1499a87ee75fd58742a49498afe991dc2fded831cccc960"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-run-v26-20261123T170250Z-e188069c.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-9a40f2b3757923e8.jsonl",
+        "source_run_sha256": "9a40f2b3757923e869aa8baa0091189b5ee4f1f0b72b8561d934111b7d393e42",
+        "result_sha256": "9571a00a64b762ca7d430506d811057bbd0eba6cdb0d74a471b9a52f95536545"
+      }
+    }
+  ]
+}

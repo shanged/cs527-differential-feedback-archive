@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "study_id": "v17_pair_construction",
+  "validation_profile": "v17",
+  "instance_ids": [
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "b13135903607e730186d263f377ee4e691e4bc57f40817c3fbe6407317b2eea3"
+}

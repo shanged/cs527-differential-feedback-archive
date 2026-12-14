@@ -37,6 +37,11 @@ class IssueResult:
 
     @property
     def executable(self) -> bool:
+        """Historical last-executed outcome flag; not a final-candidate rate.
+
+        See execution_coverage for explicit generation/execution denominators.
+        Preserve this definition for frozen result and summary reproduction.
+        """
         return self.buggy_outcome in {Outcome.PASSED, Outcome.FAILED}
 
     @property

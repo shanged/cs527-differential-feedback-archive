@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "study_id": "v14_counterfactual_development",
+  "validation_profile": "v14",
+  "input_bundle_sha256": "cb3488274d176a040e0409038a863485224c0a75fc63ff286ba7550410ff4259",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-5692",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-baseline-v14-20261120T025431Z-3570fb05.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-fixed-20261120T025435Z-5ce8b673.jsonl",
+        "source_run_sha256": "1d5ba440f6fa1dd086afc9635b87ae4ecdcaba39df7f5ec7ce93dc7759aeb972",
+        "result_sha256": "c8bd7c6e4ef00b20f702079121230853b23907c39c842a1063dac5efd4a3cfbc"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-run-v14-20261120T025536Z-089a6f4b.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-b06b1ee4704d211f.jsonl",
+        "source_run_sha256": "b06b1ee4704d211fba5439332af03ac5bb4dfc68dc6029613f28cb967c826459",
+        "result_sha256": "1a2741e8d33c872324c88d3592bcc0ee6d0c4087d81418168418a61f84a11f00"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-8365-baseline-v14-20261120T025706Z-028ea781.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-8365-fixed-20261120T025710Z-68010349.jsonl",
+        "source_run_sha256": "3f84770b566128c8265fa7daa9df3ed6148ddc4ada744b6634864aa9cb441840",
+        "result_sha256": "6a7976491001e7dddae227dac5171582dfb67fb2760a715075b8c9410458ccaa"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-8365-run-v14-20261120T025641Z-43da0677.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-8365-8fa066d3fc18f628.jsonl",
+        "source_run_sha256": "8fa066d3fc18f628e0e865f1b87f6c40e7c7b6fbd444e169640f892123417265",
+        "result_sha256": "414a9701709325cf17aff8983ea52a3d6f48487bd05a125e8ac01648a5de1fb2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "study_id": "final_sympy_lite_50",
+  "dataset": "SWT-Bench Lite",
+  "metadata_sha256": "00f0bd969db4075bdb824de98631e9a9188dcc95f1ef79897c8595d946ade5c8",
+  "seed": 20261125,
+  "target_eligible_issues": 50,
+  "repository": "sympy/sympy",
+  "population_size": 71,
+  "development_exclusions": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "scope": "Fifty held-out issues from one additional pure-Python repository; no claim of full-benchmark coverage.",
+  "selection_rule": "First fifty environment/reference-eligible issues in this seeded order; all exclusions and infrastructure failures recorded. Never use generated baseline/paired performance for selection.",
+  "eligibility": [
+    "Official pinned Linux x86_64 image has exact clean buggy source and a working pytest/SymPy import.",
+    "Production fix is at most 20000 UTF-8 bytes and touches existing normal Python files under sympy/; fixed-source import guard passes.",
+    "Reference FAIL_TO_PASS tests execute on original/fixed code with the official test patch; buggy fails and fixed passes."
+  ],
+  "budget": {
+    "arms": [
+      "baseline",
+      "differential"
+    ],
+    "max_calls_per_arm": 4,
+    "max_input_tokens_per_arm": 60000,
+    "max_output_tokens_per_arm": 16000,
+    "max_usd_per_arm": 0.05,
+    "maximum_total_calls": 400,
+    "maximum_total_usd": 5,
+    "allowance": "Separate user-authorized final-evaluation allowance; no model calls during preparation."
+  },
+  "protocol": "Freeze eligible list, generic prompts, source retrieval, image/patch hashes and controller before generation. Both arms receive identical context and limits; alternate arm order. All generation precedes official-fix evaluation. Keep every selected issue in the denominator; no outcome-driven reruns.",
+  "candidate_order": [
+    {
+      "instance_id": "sympy__sympy-13043",
+      "repo": "sympy/sympy",
+      "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64"
+    },
+    {
+      "instance_id": "sympy__sympy-20322",
+      "repo": "sympy/sympy",
+      "base_commit": "ab864967e71c950a15771bb6c3723636026ba876"
+    },
+    {
+      "instance_id": "sympy__sympy-20639",
+      "repo": "sympy/sympy",
+      "base_commit": "eb926a1d0c1158bf43f01eaf673dc84416b5ebb1"
+    },
+    {
+      "instance_id": "sympy__sympy-18835",
+      "repo": "sympy/sympy",
+      "base_commit": "516fa83e69caf1e68306cfc912a13f36c434d51c"
+    },
+    {
+      "instance_id": "sympy__sympy-23262",
+      "repo": "sympy/sympy",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6"
+    },
+    {
+      "instance_id": "sympy__sympy-16106",
+      "repo": "sympy/sympy",
+      "base_commit": "0e987498b00167fdd4a08a41c852a97cb70ce8f2"
+    },
+    {
+      "instance_id": "sympy__sympy-13471",
+      "repo": "sympy/sympy",
+      "base_commit": "3546ac7ed78e1780c1a76929864bb33330055740"
+    },
+    {
+      "instance_id": "sympy__sympy-17139",
+      "repo": "sympy/sympy",
+      "base_commit": "1d3327b8e90a186df6972991963a5ae87053259d"
+    },
+    {
+      "instance_id": "sympy__sympy-18057",
+      "repo": "sympy/sympy",
+      "base_commit": "62000f37b8821573ba00280524ffb4ac4a380875"
+    },
+    {
+      "instance_id": "sympy__sympy-15308",
+      "repo": "sympy/sympy",
+      "base_commit": "fb59d703e6863ed803c98177b59197b5513332e9"
+    },
+    {
+      "instance_id": "sympy__sympy-16988",
+      "repo": "sympy/sympy",
+      "base_commit": "e727339af6dc22321b00f52d971cda39e4ce89fb"
+    },
+    {
+      "instance_id": "sympy__sympy-19487",
+      "repo": "sympy/sympy",
+      "base_commit": "25fbcce5b1a4c7e3956e6062930f4a44ce95a632"
+    },
+    {
+      "instance_id": "sympy__sympy-13480",
+      "repo": "sympy/sympy",
+      "base_commit": "f57fe3f4b3f2cab225749e1b3b38ae1bf80b62f0"
+    },
+    {
+      "instance_id": "sympy__sympy-18189",
+      "repo": "sympy/sympy",
+      "base_commit": "1923822ddf8265199dbd9ef9ce09641d3fd042b9"
+    },
+    {
+      "instance_id": "sympy__sympy-14317",
+      "repo": "sympy/sympy",
+      "base_commit": "fb536869fb7aa28b2695ad7a3b70949926b291c4"
+    },
+    {
+      "instance_id": "sympy__sympy-13971",
+      "repo": "sympy/sympy",
+      "base_commit": "84c125972ad535b2dfb245f8d311d347b45e5b8a"
+    },
+    {
+      "instance_id": "sympy__sympy-23117",
+      "repo": "sympy/sympy",
+      "base_commit": "c5cef2499d6eed024b0db5c792d6ec7c53baa470"
+    },
+    {
+      "instance_id": "sympy__sympy-24066",
+      "repo": "sympy/sympy",
+      "base_commit": "514579c655bf22e2af14f0743376ae1d7befe345"
+    },
+    {
+      "instance_id": "sympy__sympy-16792",
+      "repo": "sympy/sympy",
+      "base_commit": "09786a173e7a0a488f46dd6000177c23e5d24eed"
+    },
+    {
+      "instance_id": "sympy__sympy-21379",
+      "repo": "sympy/sympy",
+      "base_commit": "624217179aaf8d094e6ff75b7493ad1ee47599b0"
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "repo": "sympy/sympy",
+      "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81"
+    },
+    {
+      "instance_id": "sympy__sympy-13895",
+      "repo": "sympy/sympy",
+      "base_commit": "4da0b64558e9551a11a99bccc63557ba34f50c58"
+    },
+    {
+      "instance_id": "sympy__sympy-14024",
+      "repo": "sympy/sympy",
+      "base_commit": "b17abcb09cbcee80a90f6750e0f9b53f0247656c"
+    },
+    {
+      "instance_id": "sympy__sympy-17630",
+      "repo": "sympy/sympy",
+      "base_commit": "58e78209c8577b9890e957b624466e5beed7eb08"
+    },
+    {
+      "instance_id": "sympy__sympy-20590",
+      "repo": "sympy/sympy",
+      "base_commit": "cffd4e0f86fefd4802349a9f9b19ed70934ea354"
+    },
+    {
+      "instance_id": "sympy__sympy-24102",
+      "repo": "sympy/sympy",
+      "base_commit": "58598660a3f6ab3d918781c4988c2e4b2bdd9297"
+    },
+    {
+      "instance_id": "sympy__sympy-13647",
+      "repo": "sympy/sympy",
+      "base_commit": "67e3c956083d0128a621f65ee86a7dacd4f9f19f"
+    },
+    {
+      "instance_id": "sympy__sympy-21627",
+      "repo": "sympy/sympy",
+      "base_commit": "126f80578140e752ad5135aac77b8ff887eede3e"
+    },
+    {
+      "instance_id": "sympy__sympy-15609",
+      "repo": "sympy/sympy",
+      "base_commit": "15f56f3b0006d2ed2c29bde3c43e91618012c849"
+    },
+    {
+      "instance_id": "sympy__sympy-15678",
+      "repo": "sympy/sympy",
+      "base_commit": "31c68eef3ffef39e2e792b0ec92cd92b7010eb2a"
+    },
+    {
+      "instance_id": "sympy__sympy-11400",
+      "repo": "sympy/sympy",
+      "base_commit": "8dcb12a6cf500e8738d6729ab954a261758f49ca"
+    },
+    {
+      "instance_id": "sympy__sympy-19007",
+      "repo": "sympy/sympy",
+      "base_commit": "f9e030b57623bebdc2efa7f297c1b5ede08fcebf"
+    },
+    {
+      "instance_id": "sympy__sympy-18199",
+      "repo": "sympy/sympy",
+      "base_commit": "ba80d1e493f21431b4bf729b3e0452cd47eb9566"
+    },
+    {
+      "instance_id": "sympy__sympy-17655",
+      "repo": "sympy/sympy",
+      "base_commit": "f5e965947af2410ded92cfad987aaf45262ea434"
+    },
+    {
+      "instance_id": "sympy__sympy-23191",
+      "repo": "sympy/sympy",
+      "base_commit": "fa9b4b140ec0eaf75a62c1111131626ef0f6f524"
+    },
+    {
+      "instance_id": "sympy__sympy-19254",
+      "repo": "sympy/sympy",
+      "base_commit": "e0ef1da13e2ab2a77866c05246f73c871ca9388c"
+    },
+    {
+      "instance_id": "sympy__sympy-15011",
+      "repo": "sympy/sympy",
+      "base_commit": "b7c5ba2bf3ffd5cf453b25af7c8ddd9a639800cb"
+    },
+    {
+      "instance_id": "sympy__sympy-16281",
+      "repo": "sympy/sympy",
+      "base_commit": "41490b75f3621408e0468b0e7b6dc409601fc6ff"
+    },
+    {
+      "instance_id": "sympy__sympy-14396",
+      "repo": "sympy/sympy",
+      "base_commit": "f35ad6411f86a15dd78db39c29d1e5291f66f9b5"
+    },
+    {
+      "instance_id": "sympy__sympy-14308",
+      "repo": "sympy/sympy",
+      "base_commit": "fb536869fb7aa28b2695ad7a3b70949926b291c4"
+    },
+    {
+      "instance_id": "sympy__sympy-13031",
+      "repo": "sympy/sympy",
+      "base_commit": "2dfa7457f20ee187fbb09b5b6a1631da4458388c"
+    },
+    {
+      "instance_id": "sympy__sympy-20049",
+      "repo": "sympy/sympy",
+      "base_commit": "d57aaf064041fe52c0fa357639b069100f8b28e1"
+    },
+    {
+      "instance_id": "sympy__sympy-13773",
+      "repo": "sympy/sympy",
+      "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a"
+    },
+    {
+      "instance_id": "sympy__sympy-18087",
+      "repo": "sympy/sympy",
+      "base_commit": "9da013ad0ddc3cd96fe505f2e47c63e372040916"
+    },
+    {
+      "instance_id": "sympy__sympy-18698",
+      "repo": "sympy/sympy",
+      "base_commit": "3dff1b98a78f28c953ae2140b69356b8391e399c"
+    },
+    {
+      "instance_id": "sympy__sympy-14774",
+      "repo": "sympy/sympy",
+      "base_commit": "8fc63c2d71752389a44367b8ef4aba8a91af6a45"
+    },
+    {
+      "instance_id": "sympy__sympy-21171",
+      "repo": "sympy/sympy",
+      "base_commit": "aa22709cb7df2d7503803d4b2c0baa7aa21440b6"
+    },
+    {
+      "instance_id": "sympy__sympy-24909",
+      "repo": "sympy/sympy",
+      "base_commit": "d3b4158dea271485e3daa11bf82e69b8dab348ce"
+    },
+    {
+      "instance_id": "sympy__sympy-12236",
+      "repo": "sympy/sympy",
+      "base_commit": "d60497958f6dea7f5e25bc41e9107a6a63694d01"
+    },
+    {
+      "instance_id": "sympy__sympy-20154",
+      "repo": "sympy/sympy",
+      "base_commit": "bdb49c4abfb35554a3c8ce761696ffff3bb837fe"
+    },
+    {
+      "instance_id": "sympy__sympy-24152",
+      "repo": "sympy/sympy",
+      "base_commit": "b9af885473ad7e34b5b0826cb424dd26d8934670"
+    },
+    {
+      "instance_id": "sympy__sympy-22005",
+      "repo": "sympy/sympy",
+      "base_commit": "2c83657ff1c62fc2761b639469fdac7f7561a72a"
+    },
+    {
+      "instance_id": "sympy__sympy-21612",
+      "repo": "sympy/sympy",
+      "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145"
+    },
+    {
+      "instance_id": "sympy__sympy-24213",
+      "repo": "sympy/sympy",
+      "base_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2"
+    },
+    {
+      "instance_id": "sympy__sympy-21847",
+      "repo": "sympy/sympy",
+      "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151"
+    },
+    {
+      "instance_id": "sympy__sympy-12419",
+      "repo": "sympy/sympy",
+      "base_commit": "479939f8c65c8c2908bbedc959549a257a7c0b0b"
+    },
+    {
+      "instance_id": "sympy__sympy-22840",
+      "repo": "sympy/sympy",
+      "base_commit": "d822fcba181155b85ff2b29fe525adbafb22b448"
+    },
+    {
+      "instance_id": "sympy__sympy-21055",
+      "repo": "sympy/sympy",
+      "base_commit": "748ce73479ee2cd5c861431091001cc18943c735"
+    },
+    {
+      "instance_id": "sympy__sympy-16503",
+      "repo": "sympy/sympy",
+      "base_commit": "a7e6f093c98a3c4783848a19fce646e32b6e0161"
+    },
+    {
+      "instance_id": "sympy__sympy-18532",
+      "repo": "sympy/sympy",
+      "base_commit": "74227f900b05009d4eed62e34a166228788a32ca"
+    },
+    {
+      "instance_id": "sympy__sympy-14817",
+      "repo": "sympy/sympy",
+      "base_commit": "0dbdc0ea83d339936da175f8c3a97d0d6bafb9f8"
+    },
+    {
+      "instance_id": "sympy__sympy-13437",
+      "repo": "sympy/sympy",
+      "base_commit": "674afc619d7f5c519b6a5393a8b0532a131e57e0"
+    },
+    {
+      "instance_id": "sympy__sympy-20212",
+      "repo": "sympy/sympy",
+      "base_commit": "a106f4782a9dbe7f8fd16030f15401d977e03ae9"
+    },
+    {
+      "instance_id": "sympy__sympy-22714",
+      "repo": "sympy/sympy",
+      "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e"
+    },
+    {
+      "instance_id": "sympy__sympy-15346",
+      "repo": "sympy/sympy",
+      "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81"
+    },
+    {
+      "instance_id": "sympy__sympy-20442",
+      "repo": "sympy/sympy",
+      "base_commit": "1abbc0ac3e552cb184317194e5d5c5b9dd8fb640"
+    },
+    {
+      "instance_id": "sympy__sympy-12481",
+      "repo": "sympy/sympy",
+      "base_commit": "c807dfe7569692cad24f02a08477b70c1679a4dd"
+    },
+    {
+      "instance_id": "sympy__sympy-17022",
+      "repo": "sympy/sympy",
+      "base_commit": "f91de695585c1fbc7d4f49ee061f64fcb1c2c4d8"
+    },
+    {
+      "instance_id": "sympy__sympy-21614",
+      "repo": "sympy/sympy",
+      "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145"
+    },
+    {
+      "instance_id": "sympy__sympy-18621",
+      "repo": "sympy/sympy",
+      "base_commit": "b17ef6effe278d5b861d65896cc53442a6370d8f"
+    },
+    {
+      "instance_id": "sympy__sympy-12171",
+      "repo": "sympy/sympy",
+      "base_commit": "ca6ef27272be31c9dc3753ede9232c39df9a75d8"
+    }
+  ]
+}

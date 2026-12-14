@@ -16,7 +16,8 @@ import re
 import uuid
 from typing import Any, Callable
 
-from .openai_generation import OneShotConfig, post_once
+from .openai_generation import APIRequestError, OneShotConfig, post_once
+from .api_journal import archive_call, prepare_archive
 
 
 MAX_LEDGER_BYTES = 1_000_000
@@ -32,8 +33,8 @@ class LedgerState:
 
 
 class SpendLedger:
-    def __init__(self, path: Path, *, max_calls: int = 40, max_cost_usd: float = 1.0):
-        if type(max_calls) is not int or not 1 <= max_calls <= 1000:
+    def __init__(self, path: Path, *, max_calls: int = 600, max_cost_usd: float = 2.0):
+        if type(max_calls) is not int or not 1 <= max_calls <= 2000:
             raise ValueError("invalid project call cap")
         if not math.isfinite(max_cost_usd) or not 0 < max_cost_usd <= 10:
             raise ValueError("invalid project cost cap")
@@ -222,7 +223,8 @@ class DurableSender:
     """One POST per call; reserve first, settle only when usage is trustworthy."""
 
     def __init__(self, ledger: SpendLedger, issue_id: str, config: OneShotConfig,
-                 api_key: str, *, transport: Callable[[dict[str, Any], str], dict[str, Any]] = post_once):
+                 api_key: str, *, transport: Callable[[dict[str, Any], str], dict[str, Any]] = post_once,
+                 archive_requests: bool = False):
         if not api_key or not api_key.strip():
             raise ValueError("OPENAI_API_KEY is missing")
         self.ledger = ledger
@@ -230,6 +232,9 @@ class DurableSender:
         self.config = config
         self.api_key = api_key
         self.transport = transport
+        if type(archive_requests) is not bool:
+            raise ValueError("archive_requests must be boolean")
+        self.archive_requests = archive_requests
 
     def __call__(self, payload: dict[str, Any]) -> dict[str, Any]:
         encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -240,19 +245,35 @@ class DurableSender:
             estimated_input * self.config.input_usd_per_million
             + self.config.max_output_tokens * self.config.output_usd_per_million
         ) / 1_000_000
+        directory = prepare_archive(self.ledger.path.parent) if self.archive_requests else None
         request_id = self.ledger.reserve(self.issue_id, request_hash, estimate)
-        response = self.transport(payload, self.api_key)
-        if not isinstance(response, dict):
-            raise RuntimeError("API response is not an object; ledger remains pending")
-        usage = response.get("usage")
-        if response.get("model") != self.config.model or response.get("service_tier") not in (None, "default") \
-                or not isinstance(usage, dict) or type(usage.get("input_tokens")) is not int \
-                or type(usage.get("output_tokens")) is not int \
-                or usage["input_tokens"] < 0 or usage["output_tokens"] < 0:
-            raise RuntimeError("API response has uncertain pricing or usage; ledger remains pending")
-        actual = (
-            usage["input_tokens"] * self.config.input_usd_per_million
-            + usage["output_tokens"] * self.config.output_usd_per_million
-        ) / 1_000_000
-        self.ledger.settle(request_id, actual, response.get("id"))
-        return response
+        binding = {"version": 1, "request_id": request_id,
+                   "issue_id": self.issue_id, "request_sha256": request_hash}
+        if directory is not None:
+            archive_call(directory, request_id, 'request', {**binding, "payload": payload}, self.api_key)
+        try:
+            response = self.transport(payload, self.api_key)
+            if directory is not None:
+                archive_call(directory, request_id, 'response', {**binding, "response": response}, self.api_key)
+            if not isinstance(response, dict):
+                raise RuntimeError("API response is not an object; ledger remains pending")
+            usage = response.get("usage")
+            if response.get("model") != self.config.model or response.get("service_tier") not in (None, "default") \
+                    or not isinstance(usage, dict) or type(usage.get("input_tokens")) is not int \
+                    or type(usage.get("output_tokens")) is not int \
+                    or usage["input_tokens"] < 0 or usage["output_tokens"] < 0:
+                raise RuntimeError("API response has uncertain pricing or usage; ledger remains pending")
+            actual = (
+                usage["input_tokens"] * self.config.input_usd_per_million
+                + usage["output_tokens"] * self.config.output_usd_per_million
+            ) / 1_000_000
+            self.ledger.settle(request_id, actual, response.get("id"))
+            return response
+        except Exception as exc:
+            if directory is not None:
+                failure = {**binding, "error_type": type(exc).__name__, "automatic_retry": False}
+                if isinstance(exc, APIRequestError):
+                    failure.update(http_status=exc.status, provider_code=exc.code,
+                                   provider_detail=exc.detail, provider_param=exc.param)
+                archive_call(directory, request_id, 'failure', failure, self.api_key)
+            raise

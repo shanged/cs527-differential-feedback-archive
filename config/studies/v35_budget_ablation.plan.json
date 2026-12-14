@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v35_budget_ablation",
+  "validation_profile": "v35",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "27bddaafa92290d2eff2a0d67162d26958a09770a5288aa04110f9687f515f64"
+}

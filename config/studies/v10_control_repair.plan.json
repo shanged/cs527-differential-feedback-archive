@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "study_id": "v10_control_repair",
+  "validation_profile": "v10",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168"
+  ],
+  "input_bundle_sha256": "3dc17d6d64db4d7d18373c9d99b0d39f4a1ba9ca5c1113dba254b6111954ae93"
+}

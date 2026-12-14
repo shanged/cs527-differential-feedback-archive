@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v25_reproducer_review",
+  "validation_profile": "v25",
+  "instance_ids": [
+    "pytest-dev__pytest-7168"
+  ],
+  "input_bundle_sha256": "a984db323ee1a4d73b660eb31cbc38648ea4a45e726689342a1da5f88a9e2a25"
+}

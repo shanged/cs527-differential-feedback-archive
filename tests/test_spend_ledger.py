@@ -11,6 +11,39 @@ CONFIG = OneShotConfig("gpt-5.6-luna", 20_000, 4_000, 0.02, 0.25, 1.20)
 
 
 class SpendLedgerTests(unittest.TestCase):
+    def test_broader_development_call_allowance_retains_history_and_dollar_guard(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
+            path = Path(folder) / "ledger.jsonl"
+            events = []
+            for number in range(60):
+                request_id = f"legacy_{number}"
+                events += [{"kind": "reserve", "request_id": request_id, "issue_id": "legacy",
+                            "request_sha256": "a" * 64, "estimated_cost_usd": .001},
+                           {"kind": "settle", "request_id": request_id, "actual_cost_usd": .001,
+                            "response_id": f"response_{number}"}]
+            original = "".join(json.dumps(event) + "\n" for event in events).encode()
+            path.write_bytes(original)
+            ledger = SpendLedger(path, max_cost_usd=1.0)
+            self.assertEqual(ledger.state().calls, 60)
+            with self.assertRaisesRegex(RuntimeError, "limit"):
+                ledger.reserve("new", "b" * 64, .95)
+            request_id = ledger.reserve("new", "b" * 64, .001)
+            ledger.settle(request_id, .001, "response_new")
+            self.assertEqual(ledger.state().calls, 61)
+            self.assertTrue(path.read_bytes().startswith(original))
+            with self.assertRaisesRegex(RuntimeError, "limit"):
+                SpendLedger(path, max_calls=60).reserve("new", "c" * 64, .001)
+            for number in range(61, 600):
+                request_id = ledger.reserve("new", "d" * 64, .001)
+                ledger.settle(request_id, .001, f"response_{number}")
+            self.assertEqual(ledger.state().calls, 600)
+            self.assertAlmostEqual(ledger.state().cost_usd, .600)
+            self.assertEqual(SpendLedger(path).max_cost_usd, 2.0)
+            with self.assertRaisesRegex(RuntimeError, "limit"):
+                SpendLedger(path, max_cost_usd=1.0).reserve("new", "e" * 64, .001)
+            self.assertIsNone(ledger.state().pending_id)
+            self.assertTrue(path.read_bytes().startswith(original))
+
     def test_reserve_settle_persist_across_instances(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
             path = Path(folder) / "ledger.jsonl"

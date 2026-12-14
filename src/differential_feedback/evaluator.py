@@ -27,6 +27,20 @@ def evaluate_pair(observation: PairObservation) -> PairFeedback:
     target = observation.target
     control = observation.control
 
+    # A failed pytest member exits 1 and a passing member exits 0. Keep this
+    # check at the decision boundary as well as in the Docker/JUnit adapter:
+    # an inconsistent callback must never produce a provisional acceptance.
+    if any(
+        (member.outcome is Outcome.FAILED and member.exit_code != 1)
+        or (member.outcome is Outcome.PASSED and member.exit_code != 0)
+        for member in (target, control)
+    ):
+        return PairFeedback(
+            decision=Decision.RETRY_INFRASTRUCTURE,
+            summary="Execution outcome conflicts with its process exit code.",
+            next_action="Check the test runner and result parser before revising the candidate.",
+        )
+
     if target.outcome in {Outcome.ERROR, Outcome.TIMEOUT, Outcome.SKIPPED} or control.outcome in {
         Outcome.ERROR,
         Outcome.TIMEOUT,

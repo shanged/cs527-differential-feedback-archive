@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "study_id": "v4_holdout",
+  "validation_profile": "v4",
+  "instance_ids": [
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692"
+  ],
+  "input_bundle_sha256": "70cfd1c9e98fd80c95da7bb7622d87b23b6983548b3a231a7efbc27fc525fffd"
+}

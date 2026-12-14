@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Target with one typed literal control binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_test",
+    "control_edit",
+    "intended_delta",
+    "expected_buggy_behavior"
+  ],
+  "properties": {
+    "target_test": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intended_delta": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_buggy_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "control"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "control_edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binding",
+        "literal_type",
+        "value"
+      ],
+      "properties": {
+        "binding": {
+          "type": "string"
+        },
+        "literal_type": {
+          "type": "string",
+          "enum": [
+            "str",
+            "bytes_hex",
+            "int",
+            "float",
+            "bool",
+            "none",
+            "pytest_ini"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

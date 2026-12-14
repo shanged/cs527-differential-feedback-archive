@@ -1,0 +1,14 @@
+{
+  "base_commit": "29e336bd9bf87eaef8e2683196ee1975f1ad4088",
+  "commit_payload_sha256": "8d7594ecf60e191b7da3d04936b1ae1bc56c98c051776a49ccd2a4385c9bbfda",
+  "instance_id": "pytest-dev__pytest-5692",
+  "issue_number": 5471,
+  "issue_payload_sha256": "2f4b877671ae16520991d2d5ddebb054f85e5e73f28d0fb1d723a7ddddc1418e",
+  "issue_url": "https://github.com/pytest-dev/pytest/issues/5471",
+  "problem_statement": "Hostname and timestamp properties in generated JUnit XML reports\nPytest enables generating JUnit XML reports of the tests.\r\n\r\nHowever, there are some properties missing, specifically `hostname` and `timestamp` from the `testsuite` XML element. Is there an option to include them?\r\n\r\nExample of a pytest XML report:\r\n```xml\r\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<testsuite errors=\"0\" failures=\"2\" name=\"check\" skipped=\"0\" tests=\"4\" time=\"0.049\">\r\n\t<testcase classname=\"test_sample.TestClass\" file=\"test_sample.py\" line=\"3\" name=\"test_addOne_normal\" time=\"0.001\"></testcase>\r\n\t<testcase classname=\"test_sample.TestClass\" file=\"test_sample.py\" line=\"6\" name=\"test_addOne_edge\" time=\"0.001\"></testcase>\r\n</testsuite>\r\n```\r\n\r\nExample of a junit XML report:\r\n```xml\r\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<testsuite name=\"location.GeoLocationTest\" tests=\"2\" skipped=\"0\" failures=\"0\" errors=\"0\" timestamp=\"2019-04-22T10:32:27\" hostname=\"Anass-MacBook-Pro.local\" time=\"0.048\">\r\n  <properties/>\r\n  <testcase name=\"testIoException()\" classname=\"location.GeoLocationTest\" time=\"0.044\"/>\r\n  <testcase name=\"testJsonDeserialization()\" classname=\"location.GeoLocationTest\" time=\"0.003\"/>\r\n  <system-out><![CDATA[]]></system-out>\r\n  <system-err><![CDATA[]]></system-err>\r\n</testsuite>\r\n```\n",
+  "problem_statement_sha256": "e2f0a3010a29eb5938e4284dec328ea3b57e3f6f02b0b16b9f35669440689445",
+  "repo": "pytest-dev/pytest",
+  "source_kind": "swt_linked_github_issue",
+  "source_verification": "github_api",
+  "version": 1
+}

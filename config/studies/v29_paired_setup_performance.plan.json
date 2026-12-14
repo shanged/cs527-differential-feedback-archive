@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "study_id": "v29_paired_setup_performance",
+  "validation_profile": "v29",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "b5216268dcce71b0287d15df5b79bb4269ae6e577f6eb9df440bb4c5a64c696e"
+}

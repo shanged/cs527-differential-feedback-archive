@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "issue_quote",
+    "test_quote",
+    "failure_quote",
+    "reasoning",
+    "repair_guidance",
+    "control_verdict",
+    "control_quote",
+    "control_reasoning"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string"
+    },
+    "issue_quote": {
+      "type": "string"
+    },
+    "test_quote": {
+      "type": "string"
+    },
+    "failure_quote": {
+      "type": "string"
+    },
+    "reasoning": {
+      "type": "string"
+    },
+    "repair_guidance": {
+      "type": "string"
+    },
+    "control_verdict": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "invalid",
+        "unclear",
+        "not_assessed"
+      ]
+    },
+    "control_quote": {
+      "type": "string"
+    },
+    "control_reasoning": {
+      "type": "string"
+    }
+  }
+}

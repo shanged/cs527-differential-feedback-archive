@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "purpose": "Single adaptively selected completion of the frozen V33 repr candidate: replay all three events and allow only the fourth review under a concise budget fallback. No new generation, changed evidence, retry, primary score replacement or independent cohort claim.",
+  "source_manifest_sha256": "48019b1d72dfc2ddb40012f8a2df5e323849fb95268930c5e2b3ce32f9fe6513",
+  "cases": [
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "prefix_calls": 3,
+      "source_run_sha256": "a63de2739f3000c4fd3aeb478e47e68789b29c55e25f761811011cad39bb7433"
+    }
+  ],
+  "maximum_new_calls": 1,
+  "maximum_new_reserved_cost_usd": 0.025,
+  "fixed_check": "Only a strictly accepted frozen branch, after generation is finished. No fixed data in review."
+}

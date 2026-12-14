@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v20_bound_argv",
+  "validation_profile": "v20",
+  "instance_ids": [
+    "pytest-dev__pytest-5692"
+  ],
+  "input_bundle_sha256": "54099ae40424725e04edea0b57c7ec312a3c6887c83ed2b8f182c4f8924e2b78"
+}

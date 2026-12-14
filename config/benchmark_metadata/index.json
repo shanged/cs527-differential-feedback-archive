@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "instance_id": "pytest-dev__pytest-5262",
+      "metadata_file": "fresh_five_records.json",
+      "sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5631",
+      "metadata_file": "fresh_five_records.json",
+      "sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5787",
+      "metadata_file": "fresh_five_records.json",
+      "sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-6197",
+      "metadata_file": "fresh_five_records.json",
+      "sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-6202",
+      "metadata_file": "fresh_five_records.json",
+      "sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7"
+    }
+  ]
+}

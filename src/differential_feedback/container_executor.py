@@ -18,10 +18,159 @@ from .container_plan import ContainerPlan
 from .container_transport import run_fixed_python_container
 from .junit import parse_junit_bytes
 from .models import Outcome, PairObservation, TestExecution
+from .xml_runtime import XML_PLUGIN_EXTENSION, append_xml_observations, make_xml_bootstrap, validate_xml_observations
+from .fixed_source_guard import FIXED_SOURCE_PLUGIN, make_fixed_guard_bootstrap
 
 
 _COMMIT = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?\Z")
 _MAX_REPORT_BYTES = 250_000
+
+# Loaded only by the v2 outer pytest process. It observes completed
+# subprocess.run and direct Popen invocations of nested pytest without changing
+# their argv, input, return value, or exception behavior. Absence of a record
+# is not evidence that no nested run occurred.
+_TRACE_PLUGIN = r'''
+import json
+import os
+import re
+import shlex
+import subprocess
+import threading
+
+_original_run = subprocess.run
+_original_popen = subprocess.Popen
+_events = []
+_events_lock = threading.Lock()
+_run_state = threading.local()
+
+def _pytest_argv(args):
+    if isinstance(args, str):
+        # Observe only a simple command line. Shell operators can launch more
+        # than one process, so treating the string as one pytest run would
+        # misattribute its return code.
+        if any(char in args for char in "\n\r;&|<>`$"):
+            return False
+        try:
+            args = shlex.split(args)
+        except ValueError:
+            return False
+    if not isinstance(args, (list, tuple)) or not all(isinstance(x, str) for x in args):
+        return False
+    if not args:
+        return False
+    executable = os.path.basename(args[0])
+    return (len(args) >= 3 and list(args[1:3]) == ["-m", "pytest"]
+            and re.fullmatch(r"python(?:[0-9]+(?:\.[0-9]+)?)?(?:\.exe)?", executable) is not None
+            or executable in ("pytest", "py.test"))
+
+def _record(argv, returncode, stdout, stderr):
+    if not _pytest_argv(argv):
+        return
+    output = stdout if stdout is not None else b""
+    error = stderr if stderr is not None else b""
+    if isinstance(output, bytes):
+        output = output.decode("utf-8", "replace")
+    if isinstance(error, bytes):
+        error = error.decode("utf-8", "replace")
+    if not isinstance(output, str):
+        output = ""
+    if not isinstance(error, str):
+        error = ""
+    # This is a bounded observation of pytest's own text, not a trusted count
+    # of tests that actually ran. Quiet modes and uncaptured Popen output may
+    # omit the collection banner entirely.
+    collected = re.search(r"\bcollected ([0-9]{1,6}) items?\b", output + "\n" + error)
+    reported_count = (int(collected.group(1)) if collected else
+                      0 if returncode == 5 and re.search(
+                          r"\bno tests ran\b", output + "\n" + error) else None)
+    with _events_lock:
+        if len(_events) < 8:
+            event = {"returncode": returncode,
+                     "output_tail": (output[-500:] + error[-500:])[-1000:]}
+            if reported_count is not None:
+                event["reported_collected_count"] = reported_count
+            _events.append(event)
+
+class _ObservedPopen(_original_popen):
+    def __init__(self, *args, **kwargs):
+        self._diff_argv = args[0] if args else kwargs.get("args")
+        self._diff_recorded = False
+        self._diff_communicating = False
+        super().__init__(*args, **kwargs)
+
+    def _record_once(self, stdout=None, stderr=None):
+        if not self._diff_recorded and not getattr(_run_state, "depth", 0) \
+                and self.returncode is not None:
+            _record(self._diff_argv, self.returncode, stdout, stderr)
+            self._diff_recorded = True
+
+    def communicate(self, *args, **kwargs):
+        self._diff_communicating = True
+        try:
+            stdout, stderr = super().communicate(*args, **kwargs)
+        finally:
+            self._diff_communicating = False
+        self._record_once(stdout, stderr)
+        return stdout, stderr
+
+    def wait(self, *args, **kwargs):
+        result = super().wait(*args, **kwargs)
+        if not self._diff_communicating:
+            self._record_once()
+        return result
+
+    def __exit__(self, *args, **kwargs):
+        result = super().__exit__(*args, **kwargs)
+        self._record_once()
+        return result
+
+def _observed_run(*args, **kwargs):
+    argv = args[0] if args else kwargs.get("args")
+    _run_state.depth = getattr(_run_state, "depth", 0) + 1
+    try:
+        try:
+            result = _original_run(*args, **kwargs)
+        except subprocess.CalledProcessError as exc:
+            _record(argv, exc.returncode, exc.stdout, exc.stderr)
+            raise
+        _record(argv, result.returncode, result.stdout, result.stderr)
+        return result
+    finally:
+        _run_state.depth -= 1
+
+def pytest_configure(config):
+    subprocess.Popen = _ObservedPopen
+    subprocess.run = _observed_run
+
+def pytest_unconfigure(config):
+    subprocess.run = _original_run
+    subprocess.Popen = _original_popen
+    path = os.environ.get("DIFF_FEEDBACK_TRACE_PATH")
+    if path:
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(_events, handle)
+'''
+
+# V5 adds outer-run phase evidence without changing the v1-v4 trace plugin.
+_REPAIR_PLUGIN = _TRACE_PLUGIN + r'''
+_error_phases = []
+_trace_unconfigure = pytest_unconfigure
+
+def pytest_collectreport(report):
+    if report.failed and len(_error_phases) < 4:
+        _error_phases.append("collection")
+
+def pytest_runtest_logreport(report):
+    if report.failed and report.when in ("setup", "teardown") and len(_error_phases) < 4:
+        _error_phases.append(report.when)
+
+def pytest_unconfigure(config):
+    _trace_unconfigure(config)
+    path = os.environ.get("DIFF_FEEDBACK_PHASE_PATH")
+    if path:
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(_error_phases, handle)
+'''
 
 # Fixed project-owned code. Candidate source is delivered as JSON on stdin,
 # never inserted into this command string or run by the host interpreter.
@@ -52,12 +201,15 @@ try:
     seconds = data.get("timeout_seconds")
     patch = data.get("fixed_patch")
     patch_sha256 = data.get("fixed_patch_sha256")
+    evidence_profile = data.get("evidence_profile", "v1")
     if not isinstance(source, str) or len(source) > 20000 or not source:
         raise ValueError("invalid_source")
     if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", commit):
         raise ValueError("invalid_commit")
     if type(seconds) is not int or not 1 <= seconds <= 540:
         raise ValueError("invalid_timeout")
+    if evidence_profile not in ("v1", "v2", "v5"):
+        raise ValueError("invalid_evidence_profile")
     if patch is not None:
         if not isinstance(patch, str) or not 0 < len(patch.encode("utf-8")) <= 20000 \
                 or not isinstance(patch_sha256, str) \
@@ -117,6 +269,7 @@ try:
     with tempfile.TemporaryDirectory(prefix="diff-feedback-", dir="/tmp") as temp:
         test_file = Path(temp) / "test_generated.py"
         report = Path(temp) / "report.xml"
+        trace_path = Path(temp) / "nested-pytest.json"
         test_file.write_text(source, encoding="utf-8")
         testbed = Path("/testbed")
         env = os.environ.copy()
@@ -218,13 +371,22 @@ try:
                 sys.exit(0)
         try:
             output_log = Path(temp) / "pytest-output.log"
+            command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+            if evidence_profile in {"v2", "v5"}:
+                plugin_path = Path(temp) / "diff_feedback_trace_plugin.py"
+                plugin_path.write_text(data["trace_plugin"], encoding="utf-8")
+                env["PYTHONPATH"] = temp + os.pathsep + env.get("PYTHONPATH", "")
+                env["DIFF_FEEDBACK_TRACE_PATH"] = str(trace_path)
+                if evidence_profile == "v5":
+                    env["DIFF_FEEDBACK_PHASE_PATH"] = str(Path(temp) / "pytest-phases.json")
+                command += ["-p", "diff_feedback_trace_plugin"]
+            command += ["--junitxml=" + str(report), str(test_file)]
             with output_log.open("wb") as output:
                 # Bound even a pathological generated test's diagnostic file.
                 def limit_output_file():
                     resource.setrlimit(resource.RLIMIT_FSIZE, (1000000, 1000000))
                 run = subprocess.run(
-                    [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                     "--junitxml=" + str(report), str(test_file)],
+                    command,
                     cwd=testbed, env=env, stdin=subprocess.DEVNULL,
                     stdout=output, stderr=subprocess.STDOUT,
                     preexec_fn=limit_output_file,
@@ -244,7 +406,24 @@ try:
         if len(xml) > 250000:
             emit("infrastructure", reason="junit_too_large")
             sys.exit(0)
-        emit("result", exit_code=run.returncode, junit_xml=xml.decode("utf-8", "replace"))
+        with output_log.open("rb") as output:
+            output.seek(max(0, output_log.stat().st_size - 4000))
+            output_tail = output.read(4000).decode("utf-8", "replace")
+        nested_pytest_runs = []
+        if evidence_profile in {"v2", "v5"} and trace_path.is_file():
+            if trace_path.stat().st_size > 12000:
+                emit("infrastructure", reason="trace_too_large")
+                sys.exit(0)
+            nested_pytest_runs = json.loads(trace_path.read_text(encoding="utf-8"))
+        phase_evidence = {}
+        if evidence_profile == "v5":
+            phase_path = Path(temp) / "pytest-phases.json"
+            if not phase_path.is_file() or phase_path.stat().st_size > 256:
+                emit("infrastructure", reason="invalid_phase_evidence")
+                sys.exit(0)
+            phase_evidence["pytest_error_phases"] = json.loads(phase_path.read_text(encoding="utf-8"))
+        emit("result", exit_code=run.returncode, junit_xml=xml.decode("utf-8", "replace"),
+             output_tail=output_tail, nested_pytest_runs=nested_pytest_runs, **phase_evidence)
 except Exception:
     emit("infrastructure", reason="bootstrap_error")
 '''
@@ -261,10 +440,13 @@ def _failure_excerpt(raw: bytes) -> str:
 
 def run_member_in_container(
     plan: ContainerPlan, source: str, expected_commit: str, name: str,
+    *, evidence_profile: str = "v1",
 ) -> TestExecution:
     """Run one member on a fresh pinned buggy image; never use a host runner."""
     if name not in ("target", "control"):
         raise ValueError("name must be target or control")
+    if evidence_profile not in {"v1", "v2", "v5", "v13"}:
+        raise ValueError("unknown evidence profile")
     if not isinstance(source, str) or not 0 < len(source) <= 20_000:
         raise ValueError("source must be nonempty and at most 20,000 characters")
     if not isinstance(expected_commit, str) or not _COMMIT.fullmatch(expected_commit):
@@ -275,15 +457,23 @@ def run_member_in_container(
     payload = json.dumps({
         "source": source, "expected_commit": expected_commit,
         "timeout_seconds": inner_timeout,
+        **({"evidence_profile": evidence_profile,
+            "trace_plugin": (_REPAIR_PLUGIN + XML_PLUGIN_EXTENSION if evidence_profile == "v13" else
+                             _REPAIR_PLUGIN if evidence_profile == "v5" else _TRACE_PLUGIN)}
+           if evidence_profile in {"v2", "v5", "v13"} else {}),
     }, ensure_ascii=False).encode("utf-8")
-    return _run_member_payload(plan, payload, name)
+    if evidence_profile == "v13" and len(payload) > 100000:
+        return TestExecution(name, Outcome.ERROR, -1, stderr="candidate payload exceeds container transport limit")
+    return _run_member_payload(plan, payload, name, evidence_profile=evidence_profile)
 
 
 def run_fixed_target_in_container(
     plan: ContainerPlan, source: str, expected_commit: str,
-    fixed_patch: str, fixed_patch_sha256: str,
+    fixed_patch: str, fixed_patch_sha256: str, *, evidence_profile: str = "v1",
 ) -> TestExecution:
     """Evaluate only the frozen target with a verified patch in disposable tmpfs."""
+    if evidence_profile not in {"v1", "v13"}:
+        raise ValueError("unsupported fixed evidence profile")
     if not isinstance(source, str) or not 0 < len(source) <= 20_000:
         raise ValueError("source must be nonempty and at most 20,000 characters")
     if not isinstance(expected_commit, str) or not _COMMIT.fullmatch(expected_commit):
@@ -299,13 +489,24 @@ def run_fixed_target_in_container(
         "source": source, "expected_commit": expected_commit,
         "timeout_seconds": inner_timeout,
         "fixed_patch": fixed_patch, "fixed_patch_sha256": fixed_patch_sha256,
+        "fixed_guard_plugin": FIXED_SOURCE_PLUGIN,
+        **({"evidence_profile": "v13", "trace_plugin": _REPAIR_PLUGIN + XML_PLUGIN_EXTENSION}
+           if evidence_profile == "v13" else {}),
     }, ensure_ascii=False).encode("utf-8")
-    return _run_member_payload(plan, payload, "target")
+    if len(payload) > 100000:
+        return TestExecution("target", Outcome.ERROR, -1, stderr="fixed payload exceeds container transport limit")
+    return _run_member_payload(plan, payload, "target", evidence_profile=evidence_profile, guard_fixed=True)
 
 
-def _run_member_payload(plan: ContainerPlan, payload: bytes, name: str) -> TestExecution:
+def _run_member_payload(plan: ContainerPlan, payload: bytes, name: str,
+                        *, evidence_profile: str = "v1", guard_fixed: bool = False,
+                        trusted_bootstrap: str | None = None) -> TestExecution:
     start = time.monotonic()
-    transport = run_fixed_python_container(plan, _BOOTSTRAP, payload)
+    bootstrap = _BOOTSTRAP if trusted_bootstrap is None else trusted_bootstrap
+    script = make_xml_bootstrap(bootstrap) if evidence_profile == "v13" else bootstrap
+    if guard_fixed:
+        script = make_fixed_guard_bootstrap(script)
+    transport = run_fixed_python_container(plan, script, payload)
     duration = time.monotonic() - start
     result = transport.process
     if result.timed_out:
@@ -329,7 +530,9 @@ def _run_member_payload(plan: ContainerPlan, payload: bytes, name: str) -> TestE
             if reason not in ("input_too_large", "invalid_source", "invalid_commit", "invalid_timeout",
                               "revision_mismatch", "missing_junit", "junit_too_large", "bootstrap_error",
                               "invalid_patch", "archive_failed", "unsafe_archive", "patch_failed",
-                              "fixed_import_mismatch", "missing_version_module"):
+                              "fixed_import_mismatch", "missing_version_module", "trace_too_large",
+                              "invalid_phase_evidence", "invalid_xml_evidence",
+                              "fixed_source_guard_missing", "fixed_nested_source_unbound"):
                 raise ValueError("invalid infrastructure reason")
             diagnostic = message.get("diagnostic", "")
             if not isinstance(diagnostic, str) or len(diagnostic) > 2000:
@@ -339,18 +542,54 @@ def _run_member_payload(plan: ContainerPlan, payload: bytes, name: str) -> TestE
                                  duration_seconds=duration)
         xml = message.get("junit_xml")
         exit_code = message.get("exit_code")
+        output_tail = message.get("output_tail", "")
+        nested = message.get("nested_pytest_runs", []) if evidence_profile in {"v2", "v5", "v13"} else []
         if not isinstance(xml, str) or len(xml.encode("utf-8")) > _MAX_REPORT_BYTES \
-                or type(exit_code) is not int:
+                or type(exit_code) is not int or not isinstance(output_tail, str) \
+                or len(output_tail.encode("utf-8")) > 12_000 \
+                or not isinstance(nested, list) or len(nested) > 8:
             raise ValueError("invalid result fields")
+        for event in nested:
+            if not isinstance(event, dict) or not {"returncode", "output_tail"} <= set(event) \
+                    or set(event) - {"returncode", "output_tail", "reported_collected_count"} \
+                    or type(event["returncode"]) is not int \
+                    or not isinstance(event["output_tail"], str) \
+                    or len(event["output_tail"].encode("utf-8")) > 3000 \
+                    or ("reported_collected_count" in event and
+                        (type(event["reported_collected_count"]) is not int
+                         or not 0 <= event["reported_collected_count"] <= 999999)):
+                raise ValueError("invalid nested pytest event")
         raw = xml.encode("utf-8")
         summary = parse_junit_bytes(raw)
         outcome = summary.outcome
+        error_phase = "unknown"
+        if evidence_profile in {"v5", "v13"}:
+            phases = message.get("pytest_error_phases")
+            if not isinstance(phases, list) or len(phases) > 4 \
+                    or any(not isinstance(phase, str) or phase not in {"collection", "setup", "teardown"}
+                           for phase in phases):
+                raise ValueError("invalid pytest phase evidence")
+            if outcome is Outcome.ERROR:
+                if len(phases) != 1:
+                    raise ValueError("JUnit error lacks a single matching phase")
+                error_phase = phases[0]
+            elif phases:
+                raise ValueError("pytest phase conflicts with JUnit result")
+            if outcome is Outcome.ERROR and not (
+                error_phase == "collection" and exit_code == 2
+                or error_phase in {"setup", "teardown"} and exit_code == 1
+            ):
+                raise ValueError("pytest error phase conflicts with exit code")
         if (outcome in (Outcome.PASSED, Outcome.SKIPPED) and exit_code != 0) \
                 or (outcome is Outcome.FAILED and exit_code != 1) \
                 or (outcome is Outcome.ERROR and exit_code == 0):
             raise ValueError("inconsistent pytest exit code and JUnit report")
+        if evidence_profile == "v13":
+            output_tail = append_xml_observations(output_tail, validate_xml_observations(message.get("xml_observations")))
         return TestExecution(name, outcome, exit_code,
-                             stderr=_failure_excerpt(raw), duration_seconds=duration)
+                             stderr=_failure_excerpt(raw), duration_seconds=duration,
+                             runner_output_tail=output_tail if evidence_profile in {"v2", "v5", "v13"} else "",
+                             nested_pytest_runs=tuple(nested), error_phase=error_phase)
     except (ValueError, TypeError, ET.ParseError):
         return TestExecution(name, Outcome.ERROR, -1,
                              stderr="invalid container result", duration_seconds=duration)
@@ -358,7 +597,7 @@ def _run_member_payload(plan: ContainerPlan, payload: bytes, name: str) -> TestE
 
 def run_pair_in_container(
     plan: ContainerPlan, candidate: PairCandidate, instance_id: str,
-    iteration: int, expected_commit: str,
+    iteration: int, expected_commit: str, *, evidence_profile: str = "v1",
 ) -> PairObservation:
     """Use two fresh disposable containers on the same immutable image."""
     if not isinstance(candidate, PairCandidate) or not validate_candidate(candidate).valid:
@@ -366,6 +605,8 @@ def run_pair_in_container(
     if not isinstance(instance_id, str) or not instance_id.strip() \
             or type(iteration) is not int or iteration < 1:
         raise ValueError("invalid issue or iteration")
-    target = run_member_in_container(plan, candidate.target_test, expected_commit, "target")
-    control = run_member_in_container(plan, candidate.control_test, expected_commit, "control")
+    target = run_member_in_container(plan, candidate.target_test, expected_commit, "target",
+                                     evidence_profile=evidence_profile)
+    control = run_member_in_container(plan, candidate.control_test, expected_commit, "control",
+                                      evidence_profile=evidence_profile)
     return PairObservation(instance_id, iteration, target, control)

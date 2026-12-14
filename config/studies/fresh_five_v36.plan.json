@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "study_id": "fresh_five_v36",
+  "validation_profile": "v36",
+  "instance_ids": [
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202"
+  ],
+  "input_bundle_sha256": "abf88d1800f8c526d7b7ad3ff0fd62d3f1f19f6ce0198e81fcdfdbdf78d6845c"
+}

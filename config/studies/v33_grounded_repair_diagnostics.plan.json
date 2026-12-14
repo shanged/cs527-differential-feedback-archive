@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "study_id": "v33_grounded_repair_diagnostics",
+  "validation_profile": "v33",
+  "instance_ids": [
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-5495"
+  ],
+  "input_bundle_sha256": "ddf0554ef03ec2c05df7c9ffd09665d0f26a246c1912ad2f2af2331e8e749af7"
+}

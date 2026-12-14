@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "study_id": "v37_matched_dev",
+  "purpose": "Fresh main-workflow V37 baseline/paired runs on all thirteen previously used development issues; not unseen evaluation.",
+  "selection": "All thirteen approved pytest issues; numeric issue order. One fresh run per arm; no outcome-based replacements, warm starts, or cross-arm response reuse.",
+  "order": "Baseline then paired at even issue indices; paired then baseline at odd indices.",
+  "model": "gpt-5.6-luna",
+  "limits_per_arm": {"max_calls": 4, "max_input_tokens": 60000, "max_output_tokens": 16000, "max_cost_usd": 0.05},
+  "maximum_new_calls": 104,
+  "maximum_reserved_usd": 1.3,
+  "cumulative_development_ledger": {"max_calls": 1200, "max_cost_usd": 5},
+  "starting_ledger": {"calls": 907, "cost_usd": 1.79136445, "pending_id": null},
+  "final_evaluation_allowance_used": false,
+  "generation": "Same exact buggy images, public issue projection, deterministic bounded source retrieval, common model and resource limits. Main V37 joint revision only; neither target nor control is frozen across revisions. Reviews count toward the shared four-call limit.",
+  "evaluation_barrier": "All 26 first generation artifacts are hash-bound before any official-fix execution. Resume must retain the exact plan and generation bytes. No fixed feedback goes to generation or review.",
+  "primary_endpoint": "Full-workflow accepted target fails on buggy revision and passes the authenticated official production fix. All thirteen issues remain in each arm's denominator, including static rejection, review rejection and budget exhaustion.",
+  "secondary_endpoint": "Mechanically evaluate the final generation target of every arm after generation completes, including rejected pairs, to distinguish target reproduction from control acceptance. Never select an earlier/better target. Invalid or missing targets count as unresolved/non-success. This is a target-only diagnostic, not an accepted paired result or independent semantic quality judgment.",
+  "report": "Per issue: accepted status, strict target-fail/control-pass, fixed result, final-target diagnostic, failure categories, API calls/cost/latency and baseline-only/paired-only/shared wins. Report source-context equality. Preserve all failures and original artifacts.",
+  "changes_during_run": "No prompt, schema, constructor, revision-policy or scoring changes. Infrastructure repair may resume the exact settled response without resampling; otherwise stop and document. Any later algorithm change requires a separate study.",
+  "quality_limit": "In-loop AI review remains fallible. No independent human quality validation or generalization claim. Thirteen familiar development cases provide limited evidence."
+}

@@ -1,0 +1,14 @@
+{
+  "base_commit": "2051e30b9b596e944524ccb787ed20f9f5be93e3",
+  "commit_payload_sha256": "2653f11d9c87a706035d0220628828bdcca832c34964bb57e1ef2a3f2440b3d2",
+  "instance_id": "pytest-dev__pytest-5227",
+  "issue_number": 5214,
+  "issue_payload_sha256": "c411d60cd959b89af4acb6802f8c49b54f7aa5519c9304628cc1da868820d423",
+  "issue_url": "https://github.com/pytest-dev/pytest/issues/5214",
+  "problem_statement": "Improve default logging format\nCurrently it is:\r\n\r\n> DEFAULT_LOG_FORMAT = \"%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s\"\r\n\r\nI think `name` (module name) would be very useful here, instead of just the base filename.\r\n\r\n(It might also be good to have the relative path there (maybe at the end), but it is usually still very long (but e.g. `$VIRTUAL_ENV` could be substituted therein))\r\n\r\nCurrently it would look like this:\r\n```\r\nutils.py                   114 DEBUG    (0.000) SELECT \"app_url\".\"id\", \"app_url\".\"created\", \"app_url\".\"url\" FROM \"app_url\" WHERE \"app_url\".\"id\" = 2; args=(2,)\r\nmultipart.py               604 DEBUG    Calling on_field_start with no data\r\n```\r\n\r\n\r\nUsing `DEFAULT_LOG_FORMAT = \"%(levelname)-8s %(name)s:%(filename)s:%(lineno)d %(message)s\"` instead:\r\n\r\n```\r\nDEBUG    django.db.backends:utils.py:114 (0.000) SELECT \"app_url\".\"id\", \"app_url\".\"created\", \"app_url\".\"url\" FROM \"app_url\" WHERE \"app_url\".\"id\" = 2; args=(2,)\r\nDEBUG    multipart.multipart:multipart.py:604 Calling on_field_start with no data\r\n```\n",
+  "problem_statement_sha256": "3a2ff514af781d2bbeeba733d6cc9ee99766a5c70718f731e0cd2ea4048ad26c",
+  "repo": "pytest-dev/pytest",
+  "source_kind": "swt_linked_github_issue",
+  "source_verification": "github_api",
+  "version": 1
+}

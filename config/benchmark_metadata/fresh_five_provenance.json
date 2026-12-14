@@ -1,0 +1,67 @@
+{
+  "dataset": "eth-sri/SWT-bench_Verified_bm25_27k_zsb",
+  "revision": "3e3f8718251e6bd94dfc1528a8a60e1fab62812d",
+  "production_patch_mapping": [
+    {
+      "instance_id": "pytest-dev__pytest-5262",
+      "official_field": "test_patch",
+      "meaning": "production fix; SWT conversion swaps code and reference-test fields",
+      "original_field_sha256": "852a7c6bc22c9ffaf8a6579e232e187d14c6feedf4b597e37af3331e006729cf",
+      "local_patch_sha256": "2dbcd95f7a4bf52ae721d6289d1d4ee68dbb08ada5082e98784a7138fc126428",
+      "normalization": "Use byte-exact original SWE-bench Verified production patch. SWT exported hunks are verified an exact prefix after removing diff/index headers; original restores truncated final source/context lines.",
+      "truncated_export_patch_sha256": "8203816dc87ad4cec69f3278ee54834321779319a8a6f160e60545eb8cc0b5f7",
+      "verified_original_patch_sha256": "2dbcd95f7a4bf52ae721d6289d1d4ee68dbb08ada5082e98784a7138fc126428"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5631",
+      "official_field": "test_patch",
+      "meaning": "production fix; SWT conversion swaps code and reference-test fields",
+      "original_field_sha256": "36a48e56d6a3a636775e617c31b8baaea6a9f86222bbc1cba9e2ad92bf6c37ff",
+      "local_patch_sha256": "21f9c28433e251db7f9b2313a75ce5cad6140818a4a6ed0bbab1fc81bfe09605",
+      "normalization": "Use byte-exact original SWE-bench Verified production patch. SWT exported hunks are verified an exact prefix after removing diff/index headers; original restores truncated final source/context lines.",
+      "truncated_export_patch_sha256": "ed3349f1bab1097782d04ea39536f5a0a45f86b811dcecb8a6ba87bba2f3e816",
+      "verified_original_patch_sha256": "21f9c28433e251db7f9b2313a75ce5cad6140818a4a6ed0bbab1fc81bfe09605"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5787",
+      "official_field": "test_patch",
+      "meaning": "production fix; SWT conversion swaps code and reference-test fields",
+      "original_field_sha256": "e8082c49a5366164a57666737a835f9ed904a0ec9818e24f2f3a5fe964cc1cef",
+      "local_patch_sha256": "25fc02f8a3d96f8ad0f2acbc94c70a3eaa178f7af3546227d0d3f6c138f974cf",
+      "normalization": "Use byte-exact original SWE-bench Verified production patch. SWT exported hunks are verified an exact prefix after removing diff/index headers; original restores truncated final source/context lines.",
+      "truncated_export_patch_sha256": "bf73280ce93fcfae9d77341c7069b8541a311aab5271050ed8459c893cf549b2",
+      "verified_original_patch_sha256": "25fc02f8a3d96f8ad0f2acbc94c70a3eaa178f7af3546227d0d3f6c138f974cf"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-6197",
+      "official_field": "test_patch",
+      "meaning": "production fix; SWT conversion swaps code and reference-test fields",
+      "original_field_sha256": "610eb1380d6b27c27cc949480bff33402b8a286edd59575358ff18236c7c789e",
+      "local_patch_sha256": "3d3810c1b37044c2fcc9a165a02db5ef99dfc26c1c677479ebd66f3ebd8862ac",
+      "normalization": "Use byte-exact original SWE-bench Verified production patch. SWT exported hunks are verified an exact prefix after removing diff/index headers; original restores truncated final source/context lines.",
+      "truncated_export_patch_sha256": "68f473f04cb5b9c870d345252c7fdc502787b4e0bede6186f61792fbe84ac373",
+      "verified_original_patch_sha256": "3d3810c1b37044c2fcc9a165a02db5ef99dfc26c1c677479ebd66f3ebd8862ac"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-6202",
+      "official_field": "test_patch",
+      "meaning": "production fix; SWT conversion swaps code and reference-test fields",
+      "original_field_sha256": "68b4c2c45b118a5611cd11782ce6778a68195f653fdb0e38259e4037fca3dd87",
+      "local_patch_sha256": "1ad8e233a57c0c3176d18b4de6631176270f1f16fbdd1a33e8ee0181dc02f37a",
+      "normalization": "Use byte-exact original SWE-bench Verified production patch. SWT exported hunks are verified an exact prefix after removing diff/index headers; original restores truncated final source/context lines.",
+      "truncated_export_patch_sha256": "743ef1ced71ff227c0fc14a819a63b75c6f7a7b5043310c2ded794f0ee550b8b",
+      "verified_original_patch_sha256": "1ad8e233a57c0c3176d18b4de6631176270f1f16fbdd1a33e8ee0181dc02f37a"
+    }
+  ],
+  "reference_tests_stored": false,
+  "retrieved_prompts_stored": false,
+  "metadata_sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7",
+  "production_patch_source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "retrieval": "https://datasets-server.huggingface.co/filter",
+    "snapshot_sha256": "ba2bcb1e4a5235c60b59b2379fe5d0b2eb3711340fef836b8d64d8659b137622",
+    "reference_tests_exported": false
+  },
+  "reference_tests_stored_in_runtime_metadata": false,
+  "retrieved_prompts_stored_in_runtime_metadata": false
+}

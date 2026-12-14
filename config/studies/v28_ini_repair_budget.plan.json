@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "study_id": "v28_ini_repair_budget",
+  "validation_profile": "v28",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227"
+  ],
+  "input_bundle_sha256": "b9b566021df27bd57af1dba743d6b6deece44a692bb884db80f7ce14b3d70e74"
+}

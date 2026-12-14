@@ -56,6 +56,18 @@ def observation(number, target=Outcome.PASSED, control=Outcome.PASSED):
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_inconsistent_runner_result_stops_before_acceptance(self):
+        run = self.run_workflow(
+            lambda _: response(),
+            lambda _, number: PairObservation(
+                ISSUE.instance_id, number,
+                TestExecution("target", Outcome.FAILED, 0),
+                TestExecution("control", Outcome.PASSED, 0),
+            ),
+        )
+        self.assertEqual(run.status, "infrastructure_stop")
+        self.assertEqual(run.attempts[-1].decision.value, "repair_execution_or_environment")
+
     @patch("differential_feedback.container_executor.run_fixed_python_container")
     def test_model_to_container_to_decision_wiring_with_mocked_docker(self, container):
         failed = '<testsuite tests="1" failures="1" errors="0" skipped="0"><testcase name="test_boundary"><failure message="bug">AssertionError</failure></testcase></testsuite>'

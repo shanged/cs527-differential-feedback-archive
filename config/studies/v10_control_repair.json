@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "study_id": "v10_control_repair",
+  "validation_profile": "v10",
+  "input_bundle_sha256": "3dc17d6d64db4d7d18373c9d99b0d39f4a1ba9ca5c1113dba254b6111954ae93",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-baseline-v10-20261118T200807Z-ee9d3935.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-fixed-20261118T200810Z-ae3920ef.jsonl",
+        "source_run_sha256": "7f5294e920716af57fdb828c18fb4df9f47316182bbcad1073d0f48c55c14dcd",
+        "result_sha256": "869264a272ec24796ec747525988f2db84e6c0c82e234defdac56acbc65410c8"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-run-v10-20261118T200910Z-0c7d882e.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-3badfc44b8864245.jsonl",
+        "source_run_sha256": "3badfc44b8864245a65a9d02f3a2aeed02f8007538593cb2e437811223eb17aa",
+        "result_sha256": "04bb743e90fa63cc2e159c63383c1e5ee21d987f9f64e24d751ce10345aaf92d"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5227",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5227-baseline-v10-20261118T200955Z-8b48e038.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5227-fixed-20261118T200958Z-72a9f0f5.jsonl",
+        "source_run_sha256": "b57c8dc4aba9cba2021681c5195979d9ef5f96247a74a52ff7be73a7e357b003",
+        "result_sha256": "2c8f2d47630e14d8aa1ad40c6ad3cd27ddb1eb9b12d1bcf37eab4438c871a1d9"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5227-run-v10-20261118T200935Z-675e5ae1.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5227-fixed-20261118T200938Z-ca72075b.jsonl",
+        "source_run_sha256": "ad7f79c73a6d636de79e8312cab42dd0c0a450c3a3adc2e94c1b0be897a59a44",
+        "result_sha256": "c3adaef623371286fce5d0c7215af6c4e6f6d5eb9dabd1217c9b7d005276d6b2"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5692",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-baseline-v10-20261118T201014Z-e88f6327.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-fixed-20261118T201016Z-3c6dcc65.jsonl",
+        "source_run_sha256": "35d45a89ef6c034e6449a5a57c227c3856dde9baea076e6c1bbe61055ea4c2ed",
+        "result_sha256": "191b9d155e0eea9e21dc7dc707c0628ff13cf56c21dcacabd1f7286212c1b848"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5692-run-v10-20261118T201100Z-384b21fb.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5692-6f1f319a9c61d3a9.jsonl",
+        "source_run_sha256": "6f1f319a9c61d3a9c6de8b1c3175a488ecbef8b4d04dd5fa98ae178b62356ef7",
+        "result_sha256": "02c3341832575b9b763e9def0fcb86ad29e1b15c60fadb9253136a59dbcf54c8"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-baseline-v10-20261118T201148Z-8f973df8.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-dba3cef464bef845.jsonl",
+        "source_run_sha256": "dba3cef464bef845c33a21c54e83edb7bbfe5696b0647aebe2a980cc5f46135e",
+        "result_sha256": "5536b0440611ff36dcbc22bf14ecd8c3fd6de6d04a4176e06828ec7de813e16e"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-run-v10-20261118T201128Z-3fb97da3.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-fixed-20261118T201131Z-87fdebc1.jsonl",
+        "source_run_sha256": "dd5317eae1da9aa68313a7ef66fa5b9dff6ad9e8793a4ff568faea0dad77ad6b",
+        "result_sha256": "b9233aece264bcbb376262e245bed2997233177a80a78e4a79d158dc5cb9548f"
+      }
+    }
+  ]
+}

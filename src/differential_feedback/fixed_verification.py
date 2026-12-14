@@ -74,11 +74,15 @@ def verify_fixed_binding(approved: ApprovedIssue) -> str:
     """Reject registry drift before reading any gold data or starting Docker."""
     expected = FIXED_SOURCE_BINDINGS.get(approved.instance_id)
     patch_hash = FIXED_PATCH_SHA256.get(approved.instance_id)
-    if expected is None or patch_hash is None:
+    if expected is not None and patch_hash is not None:
+        if (approved.base_commit, approved.image_id) != expected \
+                or (approved.fixed_patch_sha256 is not None
+                    and approved.fixed_patch_sha256 != patch_hash):
+            raise ValueError("approved issue differs from the audited fixed source binding")
+        return patch_hash
+    if approved.fixed_patch_sha256 is None or not _HASH.fullmatch(approved.fixed_patch_sha256):
         raise ValueError("issue has no audited fixed patch binding")
-    if (approved.base_commit, approved.image_id) != expected:
-        raise ValueError("approved issue differs from the audited fixed source binding")
-    return patch_hash
+    return approved.fixed_patch_sha256
 
 
 def load_fixed_patch(metadata_path: Path, approved: ApprovedIssue) -> str:

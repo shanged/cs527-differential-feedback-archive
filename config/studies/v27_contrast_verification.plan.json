@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v27_contrast_verification",
+  "validation_profile": "v27",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "5106acdddd4888e6bfc2e03f4a51eb2172abc25d9cf0e40dae878018182e84f4"
+}

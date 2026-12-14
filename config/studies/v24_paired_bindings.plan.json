@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "study_id": "v24_paired_bindings",
+  "validation_profile": "v24",
+  "instance_ids": [
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373"
+  ],
+  "input_bundle_sha256": "24b0d9b9e34c592ad7e28a9c959fe6db4f6fb5e7a73706b6aea786c21a7e9cef"
+}

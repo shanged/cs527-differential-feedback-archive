@@ -67,6 +67,104 @@ def accepted_baseline_run():
 
 
 class RunRecordTests(unittest.TestCase):
+    def test_nested_trace_audit_accepts_bounded_events_only(self):
+        from differential_feedback.run_records import _audited_execution
+
+        execution = {"name": "target", "outcome": "failed", "exit_code": 1,
+                     "duration_seconds": 0.2,
+                     "nested_pytest_runs": [{"returncode": 5,
+                                              "output_tail": "no tests ran"}]}
+        self.assertEqual(_audited_execution(execution, "target")
+                         .nested_pytest_runs[0]["returncode"], 5)
+        counted = dict(execution, nested_pytest_runs=[{"returncode": 5,
+                                                       "output_tail": "no tests ran",
+                                                       "reported_collected_count": 0}])
+        self.assertEqual(_audited_execution(counted, "target")
+                         .nested_pytest_runs[0]["reported_collected_count"], 0)
+        for invalid_count in (True, -1, 1_000_000, "0"):
+            bad = dict(execution, nested_pytest_runs=[{"returncode": 5,
+                                                       "output_tail": "no tests ran",
+                                                       "reported_collected_count": invalid_count}])
+            with self.assertRaises(ValueError):
+                _audited_execution(bad, "target")
+        for invalid in ("5", True, None):
+            bad = dict(execution, nested_pytest_runs=[{"returncode": invalid,
+                                                       "output_tail": "no tests ran"}])
+            with self.assertRaises(ValueError):
+                _audited_execution(bad, "target")
+
+    def test_finalize_one_routes_accepted_and_rejected_without_api(self):
+        import differential_feedback.cli as cli
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
+            project = Path(folder) / "differential-feedback"
+            generation = project / "runs" / "generation"
+            generation.mkdir(parents=True)
+            artifact = generation / "run.json"
+            artifact.write_text(json.dumps(accepted_run()), encoding="utf-8")
+            with patch.object(cli, "__file__", str(project / "src/differential_feedback/cli.py")), \
+                 patch.object(cli, "_fixed_one_impl", return_value={"will_execute": False,
+                                                                      "api_requests_sent": 0}) as fixed, \
+                 patch.object(cli, "_record_run_impl", return_value={"generation_accepted": False,
+                                                                       "api_requests_sent": 0}) as record, \
+                 patch.object(cli, "post_once") as send:
+                with patch.object(sys, "argv", ["diff-feedback", "finalize-one", str(artifact)]), \
+                     io.StringIO() as output, redirect_stdout(output):
+                    cli.main()
+                    preview = json.loads(output.getvalue())
+                self.assertEqual(preview["finalization_route"], "fixed_check")
+                self.assertFalse(fixed.call_args.args[2])
+                record.assert_not_called()
+                with patch.object(sys, "argv", ["diff-feedback", "finalize-one", str(artifact),
+                                               "--execute-generated"]), \
+                     io.StringIO() as output, redirect_stdout(output):
+                    cli.main()
+                self.assertTrue(fixed.call_args.args[2])
+                rejected = accepted_run()
+                rejected["status"] = "revision_limit_reached"
+                artifact.write_text(json.dumps(rejected), encoding="utf-8")
+                with patch.object(sys, "argv", ["diff-feedback", "finalize-one", str(artifact)]), \
+                     io.StringIO() as output, redirect_stdout(output):
+                    cli.main()
+                    result = json.loads(output.getvalue())
+                self.assertEqual(result["finalization_route"], "rejected_record")
+                self.assertEqual(record.call_count, 1)
+                self.assertEqual(fixed.call_count, 2)
+                send.assert_not_called()
+
+    def test_fixed_result_inconclusive_is_not_success(self):
+        import differential_feedback.cli as cli
+        import differential_feedback.fixed_verification as fixed
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
+            project = Path(folder) / "differential-feedback"
+            generation = project / "runs" / "generation"
+            generation.mkdir(parents=True)
+            artifact = generation / "accepted.json"
+            artifact.write_text(json.dumps(accepted_run()), encoding="utf-8")
+            ledger = SpendLedger(generation / "ledger.jsonl")
+            request_id = ledger.reserve("pytest-dev__pytest-7432", "a" * 64, 0.005)
+            ledger.settle(request_id, 0.000265, "resp_test")
+            with patch.object(fixed, "PILOT_RUN_SHA256_ALLOWLIST",
+                              frozenset({hashlib.sha256(artifact.read_bytes()).hexdigest()})), \
+                 patch.object(cli, "__file__", str(project / "src/differential_feedback/cli.py")), \
+                 patch.object(cli, "load_approved_issue", return_value=ApprovedIssue(
+                     cli.PILOT_INSTANCE_ID, "pytest-dev/pytest", cli.PILOT_BASE_COMMIT,
+                     cli.PILOT_IMAGE_ID, "pytest_standalone_v1")), \
+                 patch.object(cli, "load_fixed_patch", return_value="trusted gold patch"), \
+                 patch.object(cli, "inspect_local_image", return_value={"ok": True}), \
+                 patch.object(cli, "run_fixed_target_in_container",
+                              return_value=TestExecution("target", Outcome.TIMEOUT, -1)), \
+                 patch.object(sys, "argv", ["diff-feedback", "finalize-one", str(artifact),
+                                            "--execute-generated"]), \
+                 io.StringIO() as output, redirect_stdout(output):
+                cli.main()
+                result = json.loads(output.getvalue())
+            self.assertEqual(result["fixed_verification_status"], "inconclusive")
+            self.assertFalse(result["fail_pass_success"])
+            recorded = json.loads(Path(result["result_artifact"]).read_text(encoding="utf-8"))
+            self.assertEqual(recorded["fixed_outcome"], "timeout")
+
     def test_rejected_baseline_remains_in_issue_denominator(self):
         import copy
 

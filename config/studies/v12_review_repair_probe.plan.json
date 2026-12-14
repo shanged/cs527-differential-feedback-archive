@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v12_review_repair_probe",
+  "validation_profile": "v12",
+  "instance_ids": [
+    "pytest-dev__pytest-7168"
+  ],
+  "input_bundle_sha256": "236667ba5dd4b9d05337db562f1033583ba257aea912ee6d9a3e9f49fa007c1a"
+}

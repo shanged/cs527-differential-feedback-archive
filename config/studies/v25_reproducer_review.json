@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "study_id": "v25_reproducer_review",
+  "validation_profile": "v25",
+  "input_bundle_sha256": "a984db323ee1a4d73b660eb31cbc38648ea4a45e726689342a1da5f88a9e2a25",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-baseline-v25-20261123T165036Z-583c2f79.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-fixed-20261123T165039Z-94eaeb08.jsonl",
+        "source_run_sha256": "0c076905e024285873d64663bf916c38b3e3b3e435dd1dd5c5cdf540fff1aaa9",
+        "result_sha256": "cebfe62262f6d7e1f5ca95c573b58eb67e124770290dc525a1cad3a4f15d6bf4"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-7168-run-v25-20261123T165059Z-fce5d598.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-7168-12fb1bc6922b85b8.jsonl",
+        "source_run_sha256": "12fb1bc6922b85b807221216a8dc3b8bdf4809fc91dae166b734e06142385e78",
+        "result_sha256": "1c5902f07376c87fe5696b7bb74458a373cfbc46de0d08f36640044d8b7269aa"
+      }
+    }
+  ]
+}

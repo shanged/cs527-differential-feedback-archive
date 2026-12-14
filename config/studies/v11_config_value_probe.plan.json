@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "study_id": "v11_config_value_probe",
+  "validation_profile": "v11",
+  "instance_ids": [
+    "pytest-dev__pytest-5692"
+  ],
+  "input_bundle_sha256": "1c196a4c561925f3c4a283b5a9752364e6daef682c2adb93e794caf033ad5fe1"
+}

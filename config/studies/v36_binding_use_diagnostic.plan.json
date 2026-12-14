@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "study_id": "v36_binding_use_diagnostic",
+  "validation_profile": "v36",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7432"
+  ],
+  "input_bundle_sha256": "d91165019b5d10d29e1b0adebe5814dd6540d2eb075a4a9523a4d253c75e13cf"
+}

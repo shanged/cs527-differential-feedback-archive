@@ -1,0 +1,52 @@
+[
+  {
+    "instance_id": "pytest-dev__pytest-5262",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/5257",
+    "fixing_pr_url": "https://github.com/pytest-dev/pytest/pull/5262",
+    "live_title": "_pytest.capture.EncodedFile mode should not include `b` (binary)",
+    "benchmark_snapshot_sha256": "d957354242a7a545699ec4d161c3e4c6ab6df9288000d6e46a051b8b7ff50301",
+    "live_snapshot_sha256": "d957354242a7a545699ec4d161c3e4c6ab6df9288000d6e46a051b8b7ff50301",
+    "exact_snapshot_match": true,
+    "title_match": true
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5631",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/5606",
+    "fixing_pr_url": "https://github.com/pytest-dev/pytest/pull/5631",
+    "live_title": "ValueError when collecting tests that patch an array",
+    "benchmark_snapshot_sha256": "1e9120fbb21d881c388af3596eaa479bad2f604703eb79bd19898b5d7b18af03",
+    "live_snapshot_sha256": "32b4f71a7022fe05afa05332bc42afe4b68d594535158e629f5efc1ee454e7a5",
+    "exact_snapshot_match": false,
+    "title_match": true
+  },
+  {
+    "instance_id": "pytest-dev__pytest-5787",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/5786",
+    "fixing_pr_url": "https://github.com/pytest-dev/pytest/pull/5787",
+    "live_title": "exception serialization should include chained exceptions",
+    "benchmark_snapshot_sha256": "3837cd101981ed22a8c48e65978c0784010ef055a815f30371345aa1220f520e",
+    "live_snapshot_sha256": "3837cd101981ed22a8c48e65978c0784010ef055a815f30371345aa1220f520e",
+    "exact_snapshot_match": true,
+    "title_match": true
+  },
+  {
+    "instance_id": "pytest-dev__pytest-6197",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/6194",
+    "fixing_pr_url": "https://github.com/pytest-dev/pytest/pull/6197",
+    "live_title": "Regression in 5.2.3: pytest tries to collect random __init__.py files",
+    "benchmark_snapshot_sha256": "ca576fd3db872eac6366a70f11be67886795dbb95d5719f2f9e8ff617c698371",
+    "live_snapshot_sha256": "ca576fd3db872eac6366a70f11be67886795dbb95d5719f2f9e8ff617c698371",
+    "exact_snapshot_match": true,
+    "title_match": true
+  },
+  {
+    "instance_id": "pytest-dev__pytest-6202",
+    "issue_url": "https://github.com/pytest-dev/pytest/issues/6189",
+    "fixing_pr_url": "https://github.com/pytest-dev/pytest/pull/6202",
+    "live_title": "'.['  replaced with '[' in the headline shown of the test report",
+    "benchmark_snapshot_sha256": "5a155e2295b1a561c0bb815941a93974af85fe064020a90a98d80a10930867bc",
+    "live_snapshot_sha256": "5a155e2295b1a561c0bb815941a93974af85fe064020a90a98d80a10930867bc",
+    "exact_snapshot_match": true,
+    "title_match": true
+  }
+]

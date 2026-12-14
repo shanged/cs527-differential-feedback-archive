@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "study_id": "v18_control_planning",
+  "validation_profile": "v18",
+  "instance_ids": [
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7373"
+  ],
+  "input_bundle_sha256": "4b1d040e97bfedb6ebdb76b2490c82c577ee273d4c0b904257251e48ffd6afb1"
+}

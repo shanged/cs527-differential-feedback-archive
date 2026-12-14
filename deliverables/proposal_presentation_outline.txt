@@ -1,0 +1,206 @@
+5-Minute Proposal Presentation Speaker Outline
+
+Project: ReproTest - Execution-Guided LLM Generation of Bug-Reproducing Tests
+Presenter: Edward Shang
+
+Main message:
+This is a controlled study of whether execution feedback helps an LLM turn a written issue report into a valid bug-reproducing pytest test. The project generates tests rather than patches.
+
+Target duration: 4:45-5:00, leaving a small buffer.
+
+
+SLIDE 1 - TITLE (0:00-0:15, about 15 seconds)
+Current slide: "LLM based debugging technique for automated bug reproduction"
+
+Narration:
+"Hi, I am Edward Shang. My project studies automated bug reproduction using large language models. More specifically, I will compare one-shot test generation with a workflow that lets the model revise its test after seeing real execution results."
+
+Transition:
+"First, why is bug reproduction worth studying?"
+
+
+SLIDE 2 - PROBLEM & MOTIVATION (0:15-1:00, about 45 seconds)
+
+Narration:
+"Software projects commonly receive bug reports written in natural language. Before fixing the code, a developer often has to reproduce the problem by finding the right setup, inputs, API calls, and expected behavior. This is difficult when the report is incomplete.
+
+An LLM can generate a possible test, but its first answer may contain a wrong import, misuse the API, or test the wrong behavior. My question is: can an LLM reproduce more reported bugs when it can revise its tests using execution results?"
+
+If there is time, add:
+"This differs from ordinary unit-test generation. A typical unit-test generator tries to produce passing tests or increase code coverage. My goal is a test that deliberately fails on the buggy revision for the behavior described in the issue, then passes after the fix."
+
+Important emphasis:
+- "Execution results" means concrete information from running the test, such as a syntax error, import error, unexpected pass, or assertion failure.
+- The comparison is between one-shot generation and execution-guided revision.
+
+Transition:
+"This is the workflow I plan to implement."
+
+
+SLIDE 3 - PROJECTED WORKFLOW (1:00-2:05, about 65 seconds)
+
+Narration:
+"The input is a GitHub issue and the repository at its buggy revision. I will collect limited context, such as identifiers from the issue, related source code, and nearby tests. The LLM then generates a candidate pytest test.
+
+A candidate test is the model's current proposed test. I run it on the buggy version. If it does not reproduce the bug, I return a short execution summary, and the LLM can revise it. The loop is limited to three total attempts.
+
+If a test fails for the expected reason, I run exactly that test on the fixed version. It succeeds only if it then passes. The fixed code is evaluation-only: the LLM never sees the official patch or feedback from the fixed version."
+
+Point to the diagram while speaking:
+1. Issue report and buggy repository
+2. LLM generates a candidate test
+3. Execute on buggy version
+4. Revise from execution feedback if needed
+5. Validate the final candidate on the fixed version
+
+What I am actually implementing:
+- A Python controller that checks out the correct repository revision.
+- A small context-retrieval step for relevant source files and existing tests.
+- Prompts that ask the LLM to write or revise a pytest test.
+- A runner that executes pytest and captures errors, output, and exit status.
+- A feedback formatter that returns useful execution information to the LLM.
+- An evaluator that runs the final candidate on buggy and fixed revisions.
+- Logging for prompts, generated tests, attempts, runtime, token use, and results.
+
+Transition:
+"Here is a small example of what successful reproduction means."
+
+
+SLIDE 4 - EXAMPLE (2:05-2:50, about 45 seconds)
+
+Narration:
+"Suppose an issue says require_positive incorrectly accepts zero and should raise a ValueError. The LLM converts that report into a pytest test that calls the function with zero and expects that exception.
+
+On the buggy version, the test fails because no exception is raised. Here, failure is desirable because it exposes the bug. On the fixed version, the same test passes. This fail-before, pass-after pattern is my main success criterion. A test that only crashes because of a bad import does not count."
+
+Transition:
+"I will measure this behavior in a controlled comparison."
+
+
+SLIDE 5 - EVALUATION (2:50-3:40, about 50 seconds)
+
+Narration:
+"I plan to evaluate twelve to fifteen selected Python issues from SWT-Bench Lite, using only a few repositories to keep setup manageable.
+
+The basic baseline gets one generation with no execution feedback. The feedback-guided method uses the same model and repository context but allows up to three attempts. To isolate the value of feedback from the value of simply getting more chances, I also plan a three-sample control that makes three independent generations without execution feedback.
+
+The primary metric is fail-to-pass reproduction rate: the percentage of issues whose test fails before the fix and passes afterward. I will also record collection and execution rates, attempts, runtime, token use, and failure categories. I will manually compare successful tests with their issue descriptions so unrelated failures are not counted."
+
+Key experimental control:
+Use the same model, prompt context, temperature, repositories, and attempt budget for the three-sample control and feedback-guided method. This makes execution feedback the important difference.
+
+Recommended configurations:
+1. One-shot baseline: one generation, no execution feedback.
+2. Three-sample control: three independent generations, no execution feedback.
+3. Feedback-guided method: up to three sequential attempts using execution feedback.
+
+Transition:
+"This design is based on several closely related lines of work."
+
+
+SLIDE 6 - SIMILAR IDEAS & TOPICS (3:40-4:20, about 40 seconds)
+
+Narration:
+"The closest prior work falls into three groups. LIBRO established that LLMs can generate and rank bug-reproducing tests from issue reports. Systems such as AEGIS and e-Otter++ add repository retrieval, agents, or stronger test-selection methods. Issue2Test is the closest paper to my proposed workflow because it gathers repository context, generates a candidate test, and iteratively refines it using compilation and runtime feedback.
+
+My project is a smaller replication and controlled comparison, not a claim that I invented bug reproduction. It asks how much bounded execution feedback improves over one-shot generation on a manageable Python benchmark. This connects to both debugging agents and LLM-based test generation."
+
+How this fits the course:
+- Primary class topic: Debugging Agents, because the test helps reproduce and diagnose a reported software issue.
+- Secondary topic: Testing with LLMs/Agents, because the artifact being generated is a test.
+- Project style: implementation and small-scale empirical replication of published techniques, with a controlled comparison. The contribution is the implementation, evaluation, and analysis rather than inventing an entirely new research area.
+
+Transition:
+"Based on that comparison, this is what I expect the project to produce."
+
+
+SLIDE 7 - EXPECTED OUTCOME (4:20-4:55, about 35 seconds)
+
+Narration:
+"My hypothesis is that execution feedback will produce more executable and successful reproducing tests than one-shot generation. A small or zero improvement would still be informative if the failure analysis explains why.
+
+My deliverables are the Python generation and evaluation pipeline, benchmark manifest, prompts, generated tests, execution logs, quantitative results, and failure analysis. The result will be a reproducible study with a scope that is realistic for one student."
+
+Published results for context, not as a promised target:
+- Issue2Test reports 30.4% on SWT-Bench Lite.
+- The current SWT-Bench Lite leaderboard reports 52.5% for e-Otter++ and 56.2% for ReProAgent when generating tests integrated into the repository.
+- DevstralTestGen reports 89.1% using stand-alone reproduction scripts. That task is easier and is not directly comparable to repository-integrated pytest tests.
+- LIBRO reports roughly 33% on Defects4J, a Java benchmark, so it is useful historical context but not a direct SWT-Bench comparison.
+- For a 12-15 issue student study, emphasize improvement over matched baselines and failure analysis rather than promising a state-of-the-art percentage. Each solved issue changes the rate by roughly 7-8 percentage points, so the estimate will be noisy.
+
+Closing sentence:
+"In short, I am testing whether letting an LLM learn from what actually happens when its test runs makes bug reproduction more reliable. Thank you."
+
+
+LIKELY QUESTIONS AND SHORT ANSWERS
+
+Q: Are you generating a fix or patch?
+A: No. The system stops after generating a test that reproduces the issue. The official fixed revision is used only to evaluate that test.
+
+Q: Is this the same as DemandTest or ordinary unit-test generation?
+A: No. DemandTest-style unit-test generation generally aims to create useful passing tests or improve coverage for requested functionality. This project starts from a real bug report and aims to create a regression test that fails on the buggy revision and passes on the fixed revision. The generated artifact is still a unit test, but the objective and evaluation are different.
+
+Q: What exactly is a candidate test?
+A: It is the current pytest test proposed by the LLM. It becomes a successful reproducing test only after it fails on the buggy version for the relevant reason and passes on the fixed version.
+
+Q: Why is failure on the buggy version good?
+A: The test describes the correct expected behavior. It fails because the buggy implementation violates that expectation. After the bug is fixed, the same test should pass.
+
+Q: How do you know a failure represents the reported bug?
+A: I require fail-before and pass-after behavior, inspect the failure reason, and manually compare the test's assertion with the issue description.
+
+Q: Does the LLM see the fixed code?
+A: No. It sees the issue, selected context from the buggy repository, and execution feedback from the buggy version only. The fixed revision is held out for evaluation.
+
+Q: Why allow three attempts?
+A: It provides enough opportunity to correct common errors while keeping runtime, token use, and the comparison bounded. I will report results by attempt so the effect of additional attempts is visible.
+
+Q: Is the comparison fair if the iterative method gets more attempts?
+A: I will include a three-sample no-feedback control. It gets the same maximum number of generations as the feedback-guided method but does not see execution results. Comparing those two conditions separates the value of feedback from the value of simply sampling more tests.
+
+Q: What is new if related systems already exist?
+A: This is an implementation and small-scale empirical replication, not a claim of inventing the task. It isolates one design choice - execution-guided revision versus one-shot generation - and records detailed failure categories.
+
+Q: Which paper is closest to this project?
+A: Issue2Test is the closest match because it retrieves issue-relevant context, generates a candidate test, executes it, and refines it using compilation and runtime feedback. LIBRO is foundational prior work, while e-Otter++ represents a more recent and stronger execution-feedback system.
+
+Q: Where does this fit in the class schedule?
+A: It fits primarily under Debugging Agents because reproducing an issue is an early debugging step. It also fits under Testing with LLMs/Agents because the system generates and executes tests.
+
+Q: Is this supposed to invent a completely new method?
+A: No. The course project can implement and evaluate a published technique. My work will be a scoped replication and comparison with clear experimental controls, followed by analysis of where execution feedback helps or fails.
+
+Q: What software will actually run the tests?
+A: A Python controller will call pytest as a subprocess inside an isolated repository environment. Git will switch between the buggy and fixed revisions. A virtual environment or benchmark container will supply dependencies, and an LLM API will generate and revise tests. There does not need to be a special graphical interface.
+
+Q: Do you need a UIUC server?
+A: Probably not for the initial study. The controller and pytest executions can run on my local computer, while the LLM call runs through an API. Benchmark Docker images or virtual environments provide isolation. A UIUC server would only become useful if local setup, storage, or parallel execution becomes too slow, and access would need to be confirmed with the instructor.
+
+Q: How difficult is this for one student?
+A: The core feedback loop is straightforward. The hardest part is reliably installing dependencies and running old repository revisions. Keeping the study to 12-15 issues from a few Python repositories, using existing benchmark environments, and limiting the loop to three attempts makes the project manageable.
+
+Q: What if repository setup takes too long?
+A: I will prioritize issues from a small number of repositories with working environments and reduce the number of issues before removing the core comparison.
+
+Q: What success rate do you expect?
+A: I will treat improvement over matched baselines as the main result rather than promise a particular percentage. Current repository-integrated techniques on SWT-Bench Lite report rates around the low-to-mid 50% range, while stand-alone scripts can score much higher. Those systems use larger budgets and more complex methods, so a smaller student implementation should not promise to match them.
+
+
+HIGH-PRIORITY SLIDE EDITS BEFORE PRESENTING
+
+1. Slide 1: Use the more specific title "ReproTest: Execution-Guided LLM Generation of Bug-Reproducing Tests." Hyphenate "LLM-based" if keeping the current title.
+2. Slide 2: Replace "replicate the bug" with "reproduce the bug." Replace the vague third bullet with "Manual bug reproduction is time-consuming and delays debugging."
+3. Slide 3: Change "Projected Workflow" to "Proposed Workflow." Label the logo/step "LLM generates candidate pytest test." Add "fixed version: evaluation only; hidden from LLM." Show what happens after all three attempts fail, and add YES/NO labels to the second decision.
+4. Slide 4: Use "Buggy revision" and "Fixed revision" instead of "Old Version" and "New Version." Add the imports or label the code "simplified test." Add a short caption: "Success = FAIL before fix + PASS after fix."
+5. Slide 5: Hyphenate "fail-to-pass" and add the planned sample size of 12-15 issues. For the strongest experiment, show three compact columns: one-shot, three samples without feedback, and three feedback-guided attempts.
+6. Slide 6: Rename to "Related Work." Use the full name "e-Otter++" rather than "Otter," and add small paper citations or URLs in a footer. Avoid implying that all listed systems use the same method.
+7. Slide 7: Present the statement as a hypothesis, not a guaranteed result. Use the open space for three compact sections: expected comparison, expected learning/failure analysis, and deliverables.
+
+
+REFERENCE LINKS FOR SLIDE NOTES OR A SMALL FOOTER
+
+- SWT-Bench website and leaderboard: https://swtbench.com/
+- SWT-Bench repository and evaluation documentation: https://github.com/logic-star-ai/swt-bench
+- LIBRO, "Large Language Models are Few-shot Testers": https://arxiv.org/abs/2209.11515
+- Issue2Test, "Generating Reproducing Test Cases from Issue Reports": https://arxiv.org/abs/2503.16320
+- e-Otter++, "Execution-Feedback Driven Test Generation from SWE Issues": https://arxiv.org/abs/2508.06365

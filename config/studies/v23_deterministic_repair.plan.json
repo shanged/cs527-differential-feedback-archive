@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v23_deterministic_repair",
+  "validation_profile": "v23",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "7fb282cabc355729d18b755991e7950e2a8dec9c893df948752e18e6f9b06d5e"
+}

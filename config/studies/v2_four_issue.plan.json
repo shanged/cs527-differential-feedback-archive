@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "study_id": "v2_four_issue",
+  "validation_profile": "v2",
+  "instance_ids": [
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-5221"
+  ]
+}

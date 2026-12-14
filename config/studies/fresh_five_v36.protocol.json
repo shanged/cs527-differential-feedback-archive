@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "purpose": "Prospective fresh development cases outside the prior eight; matched V36 baseline and paired expanded tier. No primary historical score edits or independent quality claim.",
+  "selection": "config/benchmark_metadata/fresh_five_selection.json",
+  "selection_sha256": "53f5ccdb1d549542be64b1504fa5f26d242a3d41dc5162e48b2e3515bb7023b0",
+  "sources": {
+    "pytest-dev__pytest-5262": {
+      "artifact": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5262-context.json",
+      "sha256": "fdc24db84188c342db350dee631b23d4c71936651028d9997d16e05be7025c2a",
+      "onboarding": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5262.json",
+      "onboarding_sha256": "5d452fb599bd2230f8160a620bb9716a51b17b007276374eac8c0f427fa6067e"
+    },
+    "pytest-dev__pytest-5631": {
+      "artifact": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5631-context.json",
+      "sha256": "997440c60b6a098e0ec4da4afb952d45e31a9a60b858e71b94dd7df2b70946e4",
+      "onboarding": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5631.json",
+      "onboarding_sha256": "9c4ef36575703af05e6588b61ec5f3aecc117d521939853a1cc42f1abe16df9e"
+    },
+    "pytest-dev__pytest-5787": {
+      "artifact": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5787-context.json",
+      "sha256": "555f0ec89631c1c71b864bd0dcc9c05475cba1fb2383bc731fc390f88a10bb39",
+      "onboarding": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-5787.json",
+      "onboarding_sha256": "aa3de4c0eff273ce14a444b475719c8cb90028d2b746d4686ee347be2b204a94"
+    },
+    "pytest-dev__pytest-6197": {
+      "artifact": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-6197-context.json",
+      "sha256": "16752bee633af331a5e30fb8de2340087fa4692ac926d8c277ade5f3fb4b2666",
+      "onboarding": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-6197.json",
+      "onboarding_sha256": "3dda28b0d524dcd74cc75bad8fbc45c90e65085f0e25775a18789f09ac463ba8"
+    },
+    "pytest-dev__pytest-6202": {
+      "artifact": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-6202-context.json",
+      "sha256": "0052e733ffd1d6f5211bc85c55fd8d8d3c135818aad4eace174e6860277c49fb",
+      "onboarding": "runs/validation/fresh-five-onboarding/pytest-dev__pytest-6202.json",
+      "onboarding_sha256": "fea14487021b9506596e758779c1a547038122823edca327ae4dedec36bc20eb"
+    }
+  },
+  "limits": {
+    "max_calls": 8,
+    "max_input_tokens": 120000,
+    "max_output_tokens": 32000,
+    "max_cost_usd": 0.1
+  },
+  "maximum_new_calls": 80,
+  "maximum_reserved_usd": 1,
+  "generation_revisions": 7,
+  "response_reuse": false,
+  "order": "Numeric issue order; baseline first on even indices, paired first on odd indices; one run per arm; no outcome-based replacements.",
+  "fixed_phase": "Only after all ten generation runs; only authenticated accepted targets; byte-exact original official production fixes; no fixed outcome feedback to generators.",
+  "metadata_sha256": "d61569dfa9fffb0ef1f49c4ec57fbe98819fcc4af9a884681707f5ae2cbc39f7",
+  "metadata_index_sha256": "ee9e24470fb11af19a362d3e63113ce8082be566bcf7964381a84173d5d9b1eb",
+  "budget_source": "Previously authorized $5 development allowance; final evaluation allowance untouched."
+}

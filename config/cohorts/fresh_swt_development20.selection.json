@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "study_id": "fresh_swt_development20_20261129",
+  "purpose": "development testing, not a final held-out evaluation after tuning",
+  "seed": 20261129,
+  "sources": {
+    "swe": {
+      "dataset": "princeton-nlp/SWE-bench",
+      "parquet_sha256": "db4f70ef735b3162c74801ddcdf8d7bae8d704193788c6d844f898c20b571cbb",
+      "revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6"
+    },
+    "swt": {
+      "dataset": "eth-sri/SWT-bench_bm25_27k_zsb",
+      "parquet_sha256": "3542deb72e6ca910402e801e1686dfa737b14f9d4f26adb10b21e8b3ee194e92",
+      "revision": "302753f21fcdaec820f91a7846db7019a9721117"
+    }
+  },
+  "repository_targets": {
+    "matplotlib/matplotlib": 2,
+    "mwaskom/seaborn": 1,
+    "pallets/flask": 0,
+    "psf/requests": 0,
+    "pydata/xarray": 1,
+    "pytest-dev/pytest": 1,
+    "scikit-learn/scikit-learn": 1,
+    "sphinx-doc/sphinx": 2,
+    "sympy/sympy": 12
+  },
+  "selection_sha256": "4e9a471e9ae31cc270acd5dd29c318641f2d7977c813b93163362010f7d3f60e",
+  "readiness_sha256": "bd0f6ac90bb01d1619cedbb41cb5c4fbc6fa2b07d3ad42d252e82f72bdf9c1c2",
+  "issues": [
+    {
+      "instance_id": "matplotlib__matplotlib-22734",
+      "repo": "matplotlib/matplotlib",
+      "image_id": "sha256:567f786a40473d9d1cb718297427ffc68c02930117618efacacc6d5786e01bcd",
+      "base_commit": "a395083238625500dd3fa879e4976617d5353342",
+      "report_sha256": "79aa14ceb49866b60912ae562d278a0d606ae22754d8b75b5d38af27d1b6b265",
+      "context_sha256": "80f860b583fcd97998c9200cc5126c3b272f6db26affe591a337dfb238c05c04",
+      "version": "3.5",
+      "environment_setup_commit": "de98877e3dc45de8dd441d008f23d88738dc015d"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-26291",
+      "repo": "matplotlib/matplotlib",
+      "image_id": "sha256:1b5b3c1164c4f2a4210bec437b5416fb6346560c09b49e17ede58d045e8b8231",
+      "base_commit": "fa68f46289adf4a8a4bc7ba97ded8258ec9d079c",
+      "report_sha256": "ad7c86aff6f480d8249a3c0cd8a6e679841054e98872ed4658b7c63b289bff45",
+      "context_sha256": "a27529faed6c15770a80df382b7d4af71ad220353ad48401ee1a714b6857f1e2",
+      "version": "3.7",
+      "environment_setup_commit": "0849036fd992a2dd133a0cffc3f84f58ccf1840f"
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3180",
+      "repo": "mwaskom/seaborn",
+      "image_id": "sha256:e711d1a04b4a8f4859f9e98181d3bbfc34bc2f524b6a6ab7807da9c018ef5fe9",
+      "base_commit": "c8badb914bb8eaf5ec2578c0ecd434edb1234375",
+      "report_sha256": "a718a7b582744d3fa28c9c7df3da29c5e7243895a8ba4746e54b2d67f89d012f",
+      "context_sha256": "9394ea21e20940e639eb750f0a44db43d3d5bd9b72dd9b0439de4509cf2c4e27",
+      "version": "0.12",
+      "environment_setup_commit": "d25872b0fc99dbf7e666a91f59bd4ed125186aa1"
+    },
+    {
+      "instance_id": "pydata__xarray-5455",
+      "repo": "pydata/xarray",
+      "image_id": "sha256:87244a20445b8ccfd70e9c2d339df921f800dd8b134c0e43ecc4a0415108e497",
+      "base_commit": "e87d65b77711bbf289e14dfa0581fb842247f1c2",
+      "report_sha256": "2d46df72861ed26f068d2d4acb65a0b59b1fb0fea38d92e348e0223200ebc480",
+      "context_sha256": "7c546939fc5b6f7e9a7bc260d956d9152357f6c81486c48044e6e0a103d84bf2",
+      "version": "0.18",
+      "environment_setup_commit": "4f1e2d37b662079e830c9672400fabc19b44a376"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8987",
+      "repo": "pytest-dev/pytest",
+      "image_id": "sha256:a051daec02153a0bf1f7d9cc47f9dca4d4bf22cd991dcc9ca226c17a17609f69",
+      "base_commit": "a446ee81fd6674c2b7d1f0ee76467f1ffc1619fc",
+      "report_sha256": "82054574000274cd4f9b3f8a01801576968b43446d6f75c8f4587831dd15ac69",
+      "context_sha256": "9d107e83feacfba156f4ca067b801c2a8f78ee29655df3186b96945b0fe3f4e5",
+      "version": "7.0",
+      "environment_setup_commit": "e2ee3144ed6e241dea8d96215fcdca18b3892551"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25102",
+      "repo": "scikit-learn/scikit-learn",
+      "image_id": "sha256:a867569ffda421d052245801f98064f13460291d06f439b2e6a05ab7c3135d57",
+      "base_commit": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+      "report_sha256": "1a577d7aa0b20a353889d9a017b59ed0659236e9517f1c222f98d3afa5bb5898",
+      "context_sha256": "1a756abd6589bc982383d5ab09bb9e9f2bb96b86b116f5f6e4a5108c82527104",
+      "version": "1.3",
+      "environment_setup_commit": "1e8a5b833d1b58f3ab84099c4582239af854b23a"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10481",
+      "repo": "sphinx-doc/sphinx",
+      "image_id": "sha256:b5766c8d6c20588b418a8194e3f5b23ff616af37e8b377051040d1ee322489fd",
+      "base_commit": "004012b6df0fcec67312373f8d89327f5b09a7e6",
+      "report_sha256": "31b96b6923cccce61c2cada27a3ab38e75e61d9ac7ec74247fb938f6396ba63c",
+      "context_sha256": "b4fa160ff468d66ab61114315009b411029d4138413a89e4d6bcc4b60eabb014",
+      "version": "5.0",
+      "environment_setup_commit": "60775ec4c4ea08509eee4b564cbf90f316021aff"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10137",
+      "repo": "sphinx-doc/sphinx",
+      "image_id": "sha256:a6c4ba13afd7dd75e8f2975eb4e45a7dbc6a301e0694fe754f3d1933e722d46c",
+      "base_commit": "3d25662550aba00d6e2e43d3ff76dce958079368",
+      "report_sha256": "d456b2dbcfab1ed29e733807f51a82e69962ed305a26a6d4f86202d8f71be21e",
+      "context_sha256": "c54d6b8b580b056e0a69460d70b7391e44e36182e1e6f8f534af0fb17577f6ea",
+      "version": "5.3",
+      "environment_setup_commit": "0fd45397c1d5a252dca4d2be793e5a1bf189a74a"
+    },
+    {
+      "instance_id": "sympy__sympy-19346",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:cad55d77a41c5e7766451700f42e56c349850980fa8983df44ab8f4f9d49fb05",
+      "base_commit": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+      "report_sha256": "d748c65ebed61db546003fb05e7f0dcf95657a3cc6313bf70a837b9f9ea1a739",
+      "context_sha256": "758cd6bb10da765eebe65fa5f78ae48372cca3e07e90f3bf6f58854c67dbbe63",
+      "version": "1.7",
+      "environment_setup_commit": "cffd4e0f86fefd4802349a9f9b19ed70934ea354"
+    },
+    {
+      "instance_id": "sympy__sympy-17173",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:f5a442305c947cf9c2b2d45ac829ed39a910a72e7d981fdc8ec531bde018ca4e",
+      "base_commit": "0ed1ecb4d4b5f078643fc6265f41c4d04ad3c9ce",
+      "report_sha256": "38ae8cfe6c622eee2eb19e0648202a2c423fafb94aaad0e986736bfea4ee1076",
+      "context_sha256": "972e3ff9f0559c6e787d20c29cb3af366485eeda8fc728849a15801afa14e0be",
+      "version": "1.5",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d"
+    },
+    {
+      "instance_id": "sympy__sympy-15017",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:a97d571db5d134c6d28099ce5e9030af11fa2823739ded4ce117b5ea4c19b5ca",
+      "base_commit": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+      "report_sha256": "361a4e040718685e822d9cffc18dbd357d72071dc13d2f8304b9b9f68dc3808a",
+      "context_sha256": "5cda2b732a31f1a44bec2db78b8754162709ff697585a7bb0e16bb1363ad44e7",
+      "version": "1.2",
+      "environment_setup_commit": "e53e809176de9aa0fb62e85689f8cdb669d4cacb"
+    },
+    {
+      "instance_id": "sympy__sympy-16474",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:21a0351ea6cddebb33ddea4973f7fb80cf8557a1852f7c0a965ddfebbe159bf0",
+      "base_commit": "d13eb25999fb8af72c87fded526f995f5c79cb3d",
+      "report_sha256": "d79d2a6c712c45eb3e8326f7a0e038d73902f3f245819ca10eea8f51303da85c",
+      "context_sha256": "3306f725508888ca51d077ab121c6d1e43ff601c5b43822de7a37f8f2642267f",
+      "version": "1.5",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d"
+    },
+    {
+      "instance_id": "sympy__sympy-15875",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:eb5b091043c85fefea02ae06e2c09308a3f36dce47df0e775b269e78df47d8d9",
+      "base_commit": "b506169ad727ee39cb3d60c8b3ff5e315d443d8e",
+      "report_sha256": "394726f020c81acb4e08426e7248fcf7b4a5cda5026683e362652d3d76a98485",
+      "context_sha256": "f5a55fe3fb3809fc85d27be9a96f470440d56d04075461e6733f0db1f2bd5289",
+      "version": "1.4",
+      "environment_setup_commit": "73b3f90093754c5ed1561bd885242330e3583004"
+    },
+    {
+      "instance_id": "sympy__sympy-16221",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:5b6cede09e815164361913a8ad3f8c8e6c0385a60e32bd099a5b16635b09a4a4",
+      "base_commit": "8fc3b3a96b9f982ed6dc8f626129abee36bcda95",
+      "report_sha256": "ef44c89484ede114852ce36178f72b770b046b0d10d08d50515bcdd46f5bdf1f",
+      "context_sha256": "17a2fa958a1d4eea5e3f052a35d80b56f26fbc1a79cedc47ccd5cb0db0d0180b",
+      "version": "1.4",
+      "environment_setup_commit": "73b3f90093754c5ed1561bd885242330e3583004"
+    },
+    {
+      "instance_id": "sympy__sympy-17653",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:901d3fa774bcab5e11bac6d97b4645db6e1cee591c55518e74764a6f1aca98ca",
+      "base_commit": "ca53aee92788e81958fae1ce53a9d9e58bbdadaa",
+      "report_sha256": "2e1d0adca8f041c3907ee6b27fecd424df394bc33a7c56c4e3a287c219439df3",
+      "context_sha256": "fa824cc0e9e3c0616c33b45a2ad6f030d6b0c9b4b926617ade12ad6ace935623",
+      "version": "1.5",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d"
+    },
+    {
+      "instance_id": "sympy__sympy-18763",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:7379c062e00fa54d769c81a297c69d3e5bf45a9001b4cdaf7b02dec8d45605b4",
+      "base_commit": "70381f282f2d9d039da860e391fe51649df2779d",
+      "report_sha256": "6b05ba6a129a4ffcd30e8189c115bf033600682dfc63ba68ed0210570657e8e2",
+      "context_sha256": "2f5a3967e01a914cfa3ac259897aa006dd3b0617e7c669e819293a9300a7149a",
+      "version": "1.5",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d"
+    },
+    {
+      "instance_id": "sympy__sympy-17809",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:323a98c5effe2092854f2f0f1be8b8548e3052ffd2feca2585bbcf52e4477283",
+      "base_commit": "21183076095704d7844a832d2e7f387555934f0c",
+      "report_sha256": "441cc022c8f5d8cae35bb70299a3a691e4c211784ec74ba98b3508c0528bc82a",
+      "context_sha256": "0ecbbf4da8fd7d6a05c40284bfe5844b14edb834c0ce23ddc8688974df195cd6",
+      "version": "1.5",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d"
+    },
+    {
+      "instance_id": "sympy__sympy-21586",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:ef4dfd6ae06e8b98c4f0039205f436b4c190a4ac86b538342198f01929612398",
+      "base_commit": "1808affb21ee0dd5226134ad7b3bb9f1785d2e56",
+      "report_sha256": "f7c0fe5c5c9c130d7c911173446533fdc98be4674b07a668857abb9eb3c06b39",
+      "context_sha256": "0eae1cc50470585de705b70bc37803884aabf97efe648db57afde69cc1086490",
+      "version": "1.9",
+      "environment_setup_commit": "f9a6f50ec0c74d935c50a6e9c9b2cb0469570d91"
+    },
+    {
+      "instance_id": "sympy__sympy-13761",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:14b2d505aa7eead00570b1f7b1e6dc4b2a48a85fcb5a208d3f334e710b91c524",
+      "base_commit": "a5e6a101869e027e7930e694f8b1cfb082603453",
+      "report_sha256": "801d4696376738d4c88928f6c6e02afb0ff987eb4ec7aadc59f1bcaa2dd3eb35",
+      "context_sha256": "1e84ea2d383ed7f045709e6586e1783b36a601cb9b28ee24a557a934086fd511",
+      "version": "1.1",
+      "environment_setup_commit": "ec9e3c0436fbff934fa84e22bf07f1b3ef5bfac3"
+    },
+    {
+      "instance_id": "sympy__sympy-15567",
+      "repo": "sympy/sympy",
+      "image_id": "sha256:4f725bee5fd4b7d0772e02469a94a5e973b6af99f260b19fbbe5fe7e6c135077",
+      "base_commit": "39fe1d243440277a01d15fabc58dd36fc8c12f65",
+      "report_sha256": "6ab622bdc9c0d84e39f0cbcf5f4a271fdca87779cc35fa7e05fdfc4edf217261",
+      "context_sha256": "87f6d4c1adbcabfa92b1f9df4454e668477b54894afb6a160095bc4ae84a7f7d",
+      "version": "1.4",
+      "environment_setup_commit": "73b3f90093754c5ed1561bd885242330e3583004"
+    }
+  ],
+  "environment_ready": true,
+  "generation_started": false,
+  "new_model_api_calls": 0
+}

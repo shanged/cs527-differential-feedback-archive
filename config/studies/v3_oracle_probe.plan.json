@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "study_id": "v3_oracle_probe",
+  "validation_profile": "v3",
+  "instance_ids": [
+    "pytest-dev__pytest-5221"
+  ]
+}

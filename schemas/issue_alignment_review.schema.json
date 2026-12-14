@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "issue_quote",
+    "test_quote",
+    "failure_quote",
+    "reasoning",
+    "repair_guidance"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string"
+    },
+    "issue_quote": {
+      "type": "string"
+    },
+    "test_quote": {
+      "type": "string"
+    },
+    "failure_quote": {
+      "type": "string"
+    },
+    "reasoning": {
+      "type": "string"
+    },
+    "repair_guidance": {
+      "type": "string"
+    }
+  }
+}

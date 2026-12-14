@@ -29,6 +29,11 @@ class TestExecution:
     stdout: str = ""
     stderr: str = ""
     duration_seconds: float = 0.0
+    runner_output_tail: str = ""
+    nested_pytest_runs: tuple[dict, ...] = ()
+    # Set only from bounded outer pytest hook evidence in the v5 adapter.
+    # Unknown includes legacy records, malformed reports and infrastructure.
+    error_phase: str = "unknown"
 
     @property
     def combined_output(self) -> str:

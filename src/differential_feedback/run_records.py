@@ -6,6 +6,7 @@ left unknown until a separate fixed-revision evaluator supplies real evidence.
 
 from __future__ import annotations
 
+import json
 import math
 from typing import Any
 
@@ -19,6 +20,64 @@ from .openai_generation import (
     FIRST_RUN_MODEL,
     FIRST_RUN_OUTPUT_USD_PER_MILLION,
 )
+from .quality_policy import (validate_pair_v2, validate_pair_v3,
+                             validate_pair_v4, validate_pair_v6, validate_target_v2, validate_target_v6)
+from .runtime_diagnosis import candidate_error_diagnosis, diagnosis, evaluate_pair_v2, evaluate_pair_v5
+
+
+def _profile(data: dict) -> str:
+    profile = data.get("validation_profile", "v1")
+    if profile not in {"v1", "v2", "v3", "v4", "v5", "v6"}:
+        raise ValueError("unknown validation profile")
+    return profile
+
+
+def _pair_validation(candidate: Any, profile: str):
+    if profile == "v6":
+        return validate_pair_v6(candidate)
+    if profile in {"v4", "v5", "v6"}:
+        return validate_pair_v4(candidate)
+    if profile == "v3":
+        return validate_pair_v3(candidate)
+    if profile == "v2":
+        return validate_pair_v2(candidate)
+    return validate_candidate(candidate)
+
+
+def _target_validation(candidate: Any, profile: str):
+    if profile == "v6":
+        return validate_target_v6(candidate)
+    return (validate_target_v2(candidate) if profile in {"v2", "v3", "v4", "v5", "v6"}
+            else validate_target_candidate(candidate))
+
+
+def _audit_versioned_accepted_trace(issue_id: str, attempts: list[dict[str, Any]],
+                                    profile: str) -> None:
+    """Recheck every v3/v4 revision under its original structural policy."""
+    for index, attempt in enumerate(attempts):
+        analysis = attempt["analysis"]
+        candidate = parse_candidate_object(analysis.get("candidate"))
+        checked = _pair_validation(candidate, profile)
+        observation = attempt.get("observation")
+        if not checked.valid:
+            if index == len(attempts) - 1 or observation is not None \
+                    or attempt.get("decision") is not None \
+                    or analysis.get("error") != "candidate failed local static validation" \
+                    or analysis.get("validation") != json.loads(json.dumps(checked.to_dict())):
+                raise ValueError(f"{profile} structural rejection conflicts with saved attempt")
+            continue
+        if analysis.get("error") is not None or not isinstance(observation, dict) \
+                or observation.get("instance_id") != issue_id \
+                or observation.get("iteration") != index + 1:
+            raise ValueError(f"{profile} valid attempt lacks matching execution")
+        target = _audited_execution(observation.get("target"), "target")
+        control = _audited_execution(observation.get("control"), "control")
+        decision = (evaluate_pair_v5 if profile in {"v5", "v6"} else evaluate_pair_v2)(
+            PairObservation(issue_id, index + 1, target, control)).decision
+        if attempt.get("decision") != decision.value \
+                or (index == len(attempts) - 1) != (decision is Decision.ACCEPT_PAIR) \
+                or index < len(attempts) - 1 and decision is Decision.RETRY_INFRASTRUCTURE:
+            raise ValueError(f"{profile} attempt decision conflicts with execution")
 
 
 def _nonnegative_int(value: object, name: str) -> int:
@@ -37,6 +96,10 @@ def accepted_run_to_issue_result(data: object) -> IssueResult:
     """Audit one accepted pilot run; never infer success on the fixed revision."""
     if not isinstance(data, dict) or data.get("status") != "accepted_on_buggy_revision":
         raise ValueError("run was not accepted on the buggy revision")
+    if data.get("validation_profile") in {"v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37"}:
+        from .reviewed_workflow import audit_reviewed_run
+        return audit_reviewed_run(data, accepted=True)
+    profile = _profile(data)
     if data.get("configuration") == "baseline":
         return accepted_baseline_to_issue_result(data)
     if data.get("configuration") not in (None, "differential"):
@@ -73,10 +136,12 @@ def accepted_run_to_issue_result(data: object) -> IssueResult:
                 if not isinstance(execution, dict) or execution.get("name") != name:
                     raise ValueError("run has an invalid execution record")
                 runtime += _nonnegative_float(execution.get("duration_seconds"), "duration_seconds")
+    if profile in {"v3", "v4", "v5", "v6"}:
+        _audit_versioned_accepted_trace(issue_id, attempts, profile)
     final = attempts[-1]
     analysis = final["analysis"]
     candidate = parse_candidate_object(analysis.get("candidate"))
-    if not validate_candidate(candidate).valid:
+    if not _pair_validation(candidate, profile).valid:
         raise ValueError("accepted candidate fails current static validation")
     observation = final.get("observation")
     target = observation.get("target") if isinstance(observation, dict) else None
@@ -88,6 +153,9 @@ def accepted_run_to_issue_result(data: object) -> IssueResult:
             or control.get("outcome") != Outcome.PASSED.value \
             or type(control.get("exit_code")) is not int or control["exit_code"] != 0:
         raise ValueError("accepted run lacks target-fail/control-pass evidence")
+    if profile in {"v2", "v3", "v4", "v5", "v6"} and diagnosis(_audited_execution(target, "target"))["category"] \
+            == "nested_no_tests_collected":
+        raise ValueError("accepted run contains an incidental zero-collection failure")
     totals = data.get("usage")
     expected_cost = (
         input_tokens * FIRST_RUN_INPUT_USD_PER_MILLION
@@ -122,6 +190,10 @@ def accepted_baseline_to_issue_result(data: object) -> IssueResult:
     if not isinstance(data, dict) or data.get("configuration") != "baseline" \
             or data.get("status") != "accepted_on_buggy_revision":
         raise ValueError("run is not an accepted baseline")
+    if data.get("validation_profile") in {"v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37"}:
+        from .reviewed_workflow import audit_reviewed_run
+        return audit_reviewed_run(data, accepted=True)
+    profile = _profile(data)
     issue_id, attempts, totals = data.get("instance_id"), data.get("attempts"), data.get("usage")
     if not isinstance(issue_id, str) or not issue_id.strip() \
             or not isinstance(attempts, list) or not 1 <= len(attempts) <= 4:
@@ -143,21 +215,31 @@ def accepted_baseline_to_issue_result(data: object) -> IssueResult:
         input_tokens += _nonnegative_int(usage.get("input_tokens"), "input_tokens")
         output_tokens += _nonnegative_int(usage.get("output_tokens"), "output_tokens")
         candidate = parse_target_candidate_object(analysis.get("candidate"))
-        validation = validate_target_candidate(candidate)
+        validation = _target_validation(candidate, profile)
         execution = attempt.get("execution")
         if not validation.valid:
             if execution is not None or number == len(attempts) \
                     or analysis.get("error") != "candidate failed local static validation":
                 raise ValueError("baseline executed or accepted an invalid target")
+            if profile == "v6" and (attempt.get("decision") is not None or
+                    analysis.get("validation") != json.loads(json.dumps(validation.to_dict()))):
+                raise ValueError("v6 baseline static findings conflict with saved validation")
             continue
         if analysis.get("error") is not None or not isinstance(execution, dict) \
                 or execution.get("name") != "target":
             raise ValueError("baseline has an invalid execution record")
         outcome = execution.get("outcome")
         exit_code = execution.get("exit_code")
+        incidental = (profile in {"v2", "v3", "v4", "v5", "v6"} and isinstance(execution, dict)
+                      and diagnosis(_audited_execution(execution, "target"))["category"]
+                      == "nested_no_tests_collected")
+        repairable = (profile in {"v5", "v6"} and
+                      candidate_error_diagnosis(_audited_execution(execution, "target")) is not None)
         if type(exit_code) is not int or not (
-            (outcome == "failed" and exit_code == 1 and number == len(attempts))
+            (outcome == "failed" and exit_code == 1 and number == len(attempts) and not incidental)
+            or (outcome == "failed" and exit_code == 1 and number < len(attempts) and incidental)
             or (outcome in {"passed", "skipped"} and exit_code == 0 and number < len(attempts))
+            or (repairable and number < len(attempts))
         ):
             raise ValueError("baseline attempt outcomes conflict with acceptance")
         runtime += _nonnegative_float(execution.get("duration_seconds"), "duration_seconds")
@@ -181,11 +263,15 @@ def rejected_run_to_issue_result(data: object) -> IssueResult:
     Uncertain provider usage is intentionally excluded: it requires manual
     reconciliation before a cost-comparable research record can be made.
     """
+    if isinstance(data, dict) and data.get("validation_profile") in {"v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37"}:
+        from .reviewed_workflow import audit_reviewed_run
+        return audit_reviewed_run(data, accepted=False)
     allowed = {"revision_limit_reached", "infrastructure_stop",
                "model_response_unusable", "budget_exhausted_before_request",
                "request_invalid_before_send", "budget_exceeded_after_response"}
     if not isinstance(data, dict) or data.get("status") not in allowed:
         raise ValueError("run has no auditable nonacceptance status")
+    profile = _profile(data)
     arm = data.get("configuration", "differential")
     if arm not in {"baseline", "differential"}:
         raise ValueError("unknown run configuration")
@@ -228,12 +314,16 @@ def rejected_run_to_issue_result(data: object) -> IssueResult:
             continue
         candidate = (parse_target_candidate_object(candidate_data) if arm == "baseline"
                      else parse_candidate_object(candidate_data))
-        valid = (validate_target_candidate(candidate) if arm == "baseline"
-                 else validate_candidate(candidate)).valid
+        checked = (_target_validation(candidate, profile) if arm == "baseline"
+                   else _pair_validation(candidate, profile))
+        valid = checked.valid
         if not valid:
             if analysis.get("error") != "candidate failed local static validation" \
                     or execution_data is not None:
                 raise ValueError("invalid candidate was executed or mislabeled")
+            if profile == "v6" and (attempt.get("decision") is not None or
+                    analysis.get("validation") != json.loads(json.dumps(checked.to_dict()))):
+                raise ValueError("v6 static findings conflict with saved validation")
             last_stage = "static_invalid"
             continue
         if analysis.get("error") is not None:
@@ -247,9 +337,12 @@ def rejected_run_to_issue_result(data: object) -> IssueResult:
             if not isinstance(execution_data, dict) or execution_data.get("name") != "target":
                 raise ValueError("invalid baseline execution")
             target = _audited_execution(execution_data, "target")
-            if target.outcome is Outcome.FAILED and target.exit_code == 1:
+            incidental = (profile in {"v2", "v3", "v4", "v5", "v6"} and diagnosis(target)["category"]
+                          == "nested_no_tests_collected")
+            if target.outcome is Outcome.FAILED and target.exit_code == 1 and not incidental:
                 raise ValueError("accepted target was recorded as rejected")
-            last_stage = ("infrastructure" if target.outcome in {Outcome.ERROR, Outcome.TIMEOUT}
+            repairable = profile in {"v5", "v6"} and candidate_error_diagnosis(target) is not None
+            last_stage = ("revisable" if repairable else "infrastructure" if target.outcome in {Outcome.ERROR, Outcome.TIMEOUT}
                           or (target.outcome in {Outcome.PASSED, Outcome.SKIPPED}
                               and target.exit_code != 0)
                           or (target.outcome is Outcome.FAILED and target.exit_code != 1)
@@ -264,7 +357,10 @@ def rejected_run_to_issue_result(data: object) -> IssueResult:
                 raise ValueError("invalid pair observation")
             target = _audited_execution(execution_data.get("target"), "target")
             control = _audited_execution(execution_data.get("control"), "control")
-            decision = evaluate_pair(PairObservation(issue_id, number, target, control)).decision
+            observation = PairObservation(issue_id, number, target, control)
+            decision = (evaluate_pair_v5(observation) if profile in {"v5", "v6"} else
+                        evaluate_pair_v2(observation) if profile in {"v2", "v3", "v4"}
+                        else evaluate_pair(observation)).decision
             if decision is Decision.ACCEPT_PAIR or attempt.get("decision") != decision.value:
                 raise ValueError("pair decision disagrees with execution evidence")
             last_stage = "infrastructure" if decision is Decision.RETRY_INFRASTRUCTURE else "revisable"
@@ -303,8 +399,32 @@ def _audited_execution(data: object, name: str) -> TestExecution:
     except ValueError as exc:
         raise ValueError("invalid test outcome") from exc
     duration = _nonnegative_float(data.get("duration_seconds"), "duration_seconds")
-    for field in ("stdout", "stderr"):
+    for field in ("stdout", "stderr", "runner_output_tail"):
         if not isinstance(data.get(field, ""), str):
             raise ValueError("test output must be text")
+    if len(data.get("runner_output_tail", "").encode("utf-8")) > 12_000:
+        raise ValueError("runner output tail is too large")
+    nested = data.get("nested_pytest_runs", [])
+    phase = data.get("error_phase", "unknown")
+    if not isinstance(phase, str) or phase not in {"unknown", "collection", "setup", "teardown"} \
+            or phase != "unknown" and not (
+                outcome is Outcome.ERROR and (
+                    phase == "collection" and data["exit_code"] == 2
+                    or phase in {"setup", "teardown"} and data["exit_code"] == 1
+                )):
+        raise ValueError("invalid pytest error phase")
+    if not isinstance(nested, (list, tuple)) or len(nested) > 8:
+        raise ValueError("invalid nested pytest evidence")
+    for event in nested:
+        if not isinstance(event, dict) or not {"returncode", "output_tail"} <= set(event) \
+                or set(event) - {"returncode", "output_tail", "reported_collected_count"} \
+                or type(event["returncode"]) is not int \
+                or not isinstance(event["output_tail"], str) \
+                or len(event["output_tail"].encode("utf-8")) > 3000 \
+                or ("reported_collected_count" in event and
+                    (type(event["reported_collected_count"]) is not int
+                     or not 0 <= event["reported_collected_count"] <= 999999)):
+            raise ValueError("invalid nested pytest evidence")
     return TestExecution(name, outcome, data["exit_code"], data.get("stdout", ""),
-                         data.get("stderr", ""), duration)
+                         data.get("stderr", ""), duration,
+                         data.get("runner_output_tail", ""), tuple(nested), phase)

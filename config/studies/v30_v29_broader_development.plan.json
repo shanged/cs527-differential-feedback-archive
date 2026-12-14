@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v30_v29_broader_development",
+  "validation_profile": "v30",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "5a2821299e530125a10dde2fb6de7f1ce72e0cf3cd61106ef414798553278358"
+}

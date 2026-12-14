@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "purpose": "One adaptive V36 paired continuation per scope/JUnit/summary issue, starting from the frozen original V30 initial raw response and observation if new quality validation admits execution. First analysis/state are recomputed; original records preserved separately. Not independent replication, a new matched cohort, or a primary score change.",
+  "source_manifest": "config/studies/v30_v29_broader_development.json",
+  "source_manifest_sha256": "dbe78de51fe0758efa87e1badc80b5dddce997d69f1fc5d7f48af8f04a17c565",
+  "tier_order": [
+    "expanded"
+  ],
+  "maximum_new_calls": 21,
+  "maximum_reserved_usd": 0.3,
+  "active_guards": {
+    "calls": 1000,
+    "usd": 5
+  },
+  "change": "Binding-use gate and source-bound read/unknown/unread repair facts only. V35 eight-call limits, prompts, concise review, model, low effort, context, runners and final acceptance otherwise unchanged. Initial buggy execution is reused only if admitted under new validation; inactive initial controls can be statically rejected without reproducing their obsolete observations.",
+  "selection": "Three cases with observed inactive literal edits; summary includes a valid source-text-consumer regression case. One branch each, no retries or favorable source selection.",
+  "fixed_phase": "Only after all generation/raw audit finish: hash-freeze every accepted branch, authenticate settled responses, execute each distinct accepted target once on the pinned official fix with source guards. Never feed fixed data to a model. Failed/inconclusive results retained.",
+  "preflight_revision": "R2 only moves UTF-8 digest validation under the existing unsupported-source exception handler. Earlier freeze is preserved and sent zero API calls."
+}

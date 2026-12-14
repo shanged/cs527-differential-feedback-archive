@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "purpose": "Second adaptively selected mechanism diagnostic after the frozen V32 negative result. Adds source-bound direct-consumer facts and synthetic-marker check, using the SAME original V30 prefixes, one branch each. Not replication, primary score replacement, or independent cohort evidence.",
+  "source_manifest_sha256": "dbe78de51fe0758efa87e1badc80b5dddce997d69f1fc5d7f48af8f04a17c565",
+  "cases": [
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "prefix_calls": 2,
+      "source_run_sha256": "d78522c1378a6528ce57db923987456cf04ecea5a6fc46acece76f6eb9154383"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7373",
+      "prefix_calls": 2,
+      "source_run_sha256": "ab32242ade5b58aba21e6c60e824bcca16241ea96a03a0de4cf4010864eced47"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5495",
+      "prefix_calls": 1,
+      "source_run_sha256": "428775fc229f4bf3d15293cc539d0bd23330a6e2bcc7df61c5068c09cf6baba6"
+    }
+  ],
+  "maximum_new_calls": 7,
+  "maximum_new_reserved_cost_usd": 0.175,
+  "fixed_check": "Only strictly accepted frozen branches, after all generation finishes. No fixed data in model context."
+}

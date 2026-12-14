@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "study_id": "v13_revision_development",
+  "validation_profile": "v13",
+  "instance_ids": [
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "7d8ef224939eadb3fbd1ac8d7c399df99862534888087c2e3aac9108e9e9a720"
+}

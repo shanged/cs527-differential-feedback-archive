@@ -31,6 +31,17 @@ def execution(name: str, outcome: Outcome, output: str = "") -> TestExecution:
 
 
 class EvaluatorTests(unittest.TestCase):
+    def test_inconsistent_process_exit_cannot_accept_pair(self):
+        for target_exit, control_exit in ((0, 0), (1, 1)):
+            with self.subTest(target_exit=target_exit, control_exit=control_exit):
+                observed = PairObservation(
+                    "demo", 1,
+                    TestExecution("target", Outcome.FAILED, target_exit),
+                    TestExecution("control", Outcome.PASSED, control_exit),
+                )
+                self.assertIs(evaluate_pair(observed).decision,
+                              Decision.RETRY_INFRASTRUCTURE)
+
     def test_primary_decisions(self):
         cases = [
             (Outcome.FAILED, Outcome.PASSED, Decision.ACCEPT_PAIR),

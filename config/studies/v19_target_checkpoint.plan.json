@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v19_target_checkpoint",
+  "validation_profile": "v19",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "9764f538c41829e34579efc6f01183b624581fc5ae81f73a9d8019db1647107d"
+}

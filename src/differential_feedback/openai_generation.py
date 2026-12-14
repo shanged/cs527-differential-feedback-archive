@@ -51,16 +51,35 @@ class OneShotConfig:
                 raise ValueError(f"{name} must be positive and finite")
 
 
+class APIRequestError(RuntimeError):
+    """Safe provider failure metadata, without printing response bodies/keys."""
+    def __init__(self, status: int, code: str | None, *, detail: str = "", param: str = ""):
+        suffix = f" ({code})" if code else ""
+        super().__init__(f"OpenAI request failed with HTTP {status}{suffix}; no automatic retry")
+        self.status = status
+        self.code = code
+        self.detail = detail[:2000]
+        self.param = param[:200]
+
+
 def _api_schema(source: dict[str, Any]) -> dict[str, Any]:
     """Keep the supported structural subset of our local candidate schema."""
     if not isinstance(source, dict):
         raise ValueError("schema node must be an object")
-    allowed = {"type", "properties", "required", "additionalProperties"}
+    allowed = {"type", "properties", "required", "additionalProperties", "enum"}
     ignored = {"$schema", "title", "minLength"}
     unknown = set(source) - allowed - ignored
     if unknown:
         raise ValueError(f"unsupported JSON schema fields: {sorted(unknown)}")
+    if "enum" in source:
+        values = source["enum"]
+        if source.get("type") != "string" or not isinstance(values, list) or not 1 <= len(values) <= 32 \
+                or any(not isinstance(value, str) or len(value) > 1000 for value in values) \
+                or len(set(values)) != len(values) or sum(len(value) for value in values) > 8000:
+            raise ValueError("schema enum must contain bounded unique strings")
     result = {key: value for key, value in source.items() if key in allowed and key != "properties"}
+    if "enum" in result:
+        result["enum"] = list(result["enum"])
     if "properties" in source:
         properties = source["properties"]
         if not isinstance(properties, dict):
@@ -76,16 +95,30 @@ def prepare_request(
     config: OneShotConfig,
     *,
     revision_context: dict[str, Any] | None = None,
+    source_context: dict[str, Any] | None = None,
     format_name: str = "pair_candidate",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Construct request and conservative local budget estimate, without I/O."""
     if not instructions.strip() or len(instructions) > 20_000:
         raise ValueError("instructions are empty or too large")
-    if format_name not in {"pair_candidate", "target_candidate"}:
+    if format_name not in {"pair_candidate", "target_candidate", "issue_alignment_review", "control_repair"}:
         raise ValueError("unsupported response format name")
     if not issue.problem_statement.strip() or len(issue.problem_statement) > 20_000:
         raise ValueError("issue statement is empty or too large")
-    if revision_context is not None:
+    if source_context is not None:
+        if not isinstance(source_context, dict) \
+                or source_context.get("base_commit") != issue.base_commit \
+                or not isinstance(source_context.get("files"), list):
+            raise ValueError("source context does not match the buggy revision")
+        input_data: dict[str, Any] = {
+            "public_issue": issue.to_dict(),
+            "buggy_source_context": source_context,
+        }
+        if revision_context is not None:
+            if not isinstance(revision_context, dict):
+                raise ValueError("revision_context must be an object")
+            input_data["untrusted_revision_context"] = revision_context
+    elif revision_context is not None:
         if not isinstance(revision_context, dict):
             raise ValueError("revision_context must be an object")
         input_data: dict[str, Any] = {
@@ -163,6 +196,8 @@ def post_once(payload: dict[str, Any], api_key: str, *, opener=None) -> dict[str
         # Surface only the provider's short machine-readable code. Never emit
         # an arbitrary error body, which could contain sensitive request data.
         code = None
+        safe_detail = ""
+        safe_param = ""
         try:
             error_body = exc.read(4097)
             if len(error_body) <= 4096:
@@ -171,10 +206,15 @@ def post_once(payload: dict[str, Any], api_key: str, *, opener=None) -> dict[str
                     candidate = parsed["error"].get("code")
                     if isinstance(candidate, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", candidate):
                         code = candidate
+                    message = parsed["error"].get("message")
+                    param = parsed["error"].get("param")
+                    if isinstance(message, str):
+                        safe_detail = message.replace(api_key, "[REDACTED_API_KEY]")[:2000]
+                    if isinstance(param, str):
+                        safe_param = param.replace(api_key, "[REDACTED_API_KEY]")[:200]
         except (OSError, ValueError, TypeError, AttributeError):
             pass
-        detail = f" ({code})" if code else ""
-        raise RuntimeError(f"OpenAI request failed with HTTP {exc.code}{detail}; no automatic retry") from None
+        raise APIRequestError(exc.code, code, detail=safe_detail, param=safe_param) from None
     except error.URLError as exc:
         raise RuntimeError("OpenAI request failed or timed out; it may have been billed, so do not blindly retry") from exc
     except (TimeoutError, OSError) as exc:
@@ -187,11 +227,8 @@ def post_once(payload: dict[str, Any], api_key: str, *, opener=None) -> dict[str
     return data
 
 
-def analyze_response(data: dict[str, Any], config: OneShotConfig, *,
-                     candidate_kind: str = "pair") -> dict[str, Any]:
-    """Extract one structured candidate and local validation from a response."""
-    if candidate_kind not in {"pair", "target"}:
-        raise ValueError("unsupported candidate kind")
+def extract_structured_response(data: dict[str, Any], config: OneShotConfig) -> tuple[dict[str, Any], str | None]:
+    """Validate provider envelope/accounting and extract exactly one JSON text."""
     usage = data.get("usage")
     actual_cost_usd: float | None = None
     if isinstance(usage, dict):
@@ -214,21 +251,21 @@ def analyze_response(data: dict[str, Any], config: OneShotConfig, *,
     }
     if data.get("status") != "completed":
         result["error"] = "response did not complete"
-        return result
+        return result, None
     if data.get("model") != config.model:
         result["error"] = "served model differs from requested model; estimated pricing may be wrong"
-        return result
+        return result, None
     if data.get("service_tier") not in (None, "default"):
         result["error"] = "unexpected service tier; estimated pricing may be wrong"
-        return result
+        return result, None
     if actual_cost_usd is None:
         result["error"] = "response has no valid usage accounting; estimated pricing is unknown"
-        return result
+        return result, None
     texts: list[str] = []
     output = data.get("output")
     if not isinstance(output, list):
         result["error"] = "response output is not a list"
-        return result
+        return result, None
     for item in output:
         if not isinstance(item, dict) or item.get("type") != "message":
             continue
@@ -238,26 +275,59 @@ def analyze_response(data: dict[str, Any], config: OneShotConfig, *,
             if isinstance(content, dict):
                 if content.get("type") == "refusal":
                     result["error"] = "model refused the request"
-                    return result
+                    return result, None
                 if content.get("type") == "output_text" and isinstance(content.get("text"), str):
                     texts.append(content["text"])
     if len(texts) != 1:
         result["error"] = "expected exactly one output_text item"
-        return result
+        return result, None
     if len(texts[0]) > 100_000:
         result["error"] = "model output exceeds candidate size limit"
+        return result, None
+    return result, texts[0]
+
+
+def analyze_response(data: dict[str, Any], config: OneShotConfig, *,
+                     candidate_kind: str = "pair") -> dict[str, Any]:
+    """Extract one structured candidate and local validation from a response."""
+    if candidate_kind not in {"pair", "pair_edit", "pair_binding", "pair_binding_ini", "pair_joint", "target"}:
+        raise ValueError("unsupported candidate kind")
+    result, output_text = extract_structured_response(data, config)
+    if output_text is None:
         return result
     try:
-        raw_candidate = json.loads(texts[0])
+        raw_candidate = json.loads(output_text)
+        construction_codes = ()
+        if candidate_kind in {"pair_edit", "pair_binding", "pair_binding_ini", "pair_joint"}:
+            from .pair_construction import construct_pair
+            if candidate_kind == "pair_binding":
+                from .binding_control import construct_binding_pair as construct_pair
+            elif candidate_kind == 'pair_binding_ini':
+                from .ini_control import construct_ini_pair as construct_pair
+            if candidate_kind == 'pair_joint':
+                from .joint_revision import construct_joint_pair as construct_pair, canonical_proposal
+                try:
+                    raw_candidate = canonical_proposal(raw_candidate)
+                except (ValueError, TypeError, KeyError, SyntaxError, RecursionError):
+                    pass  # Preserve unsupported edits for joint static-repair feedback.
+            result["pair_edit_proposal"] = raw_candidate
+            raw_candidate, construction_codes = construct_pair(raw_candidate)
         candidate: PairCandidate | TargetCandidate = (
-            parse_candidate_object(raw_candidate) if candidate_kind == "pair"
+            parse_candidate_object(raw_candidate) if candidate_kind in {"pair", "pair_edit", "pair_binding", "pair_binding_ini", "pair_joint"}
             else parse_target_candidate_object(raw_candidate)
         )
     except (ValueError, TypeError, KeyError):
         result["error"] = "invalid candidate JSON or fields"
         return result
-    validation = (validate_candidate(candidate) if candidate_kind == "pair"
+    validation = (validate_candidate(candidate) if candidate_kind in {"pair", "pair_edit", "pair_binding", "pair_binding_ini", "pair_joint"}
                   else validate_target_candidate(candidate))
+    if construction_codes:
+        from dataclasses import replace
+        from .candidate import ValidationFinding
+        validation = replace(validation, valid=False, findings=validation.findings + tuple(
+            ValidationFinding(code, "error", "Select one unique literal trigger binding and a different bounded typed value."
+                              if candidate_kind in {"pair_binding", "pair_binding_ini", "pair_joint"} else "Provide one bounded, unique exact trigger edit.")
+            for code in construction_codes))
     result["candidate"] = raw_candidate
     result["validation"] = validation.to_dict()
     if not validation.valid:

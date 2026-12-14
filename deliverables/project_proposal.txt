@@ -1,0 +1,22 @@
+Edward Shang
+ershang2
+
+Differential Execution Feedback for LLM-Based Bug Reproduction Test Generation
+
+Target Problem and Motivation
+
+Developers often must translate an incomplete natural language bug report into an executable test that demonstrates the problem. A useful reproduction test fails on the buggy program for the reported reason and passes after the official fix. Recent systems such as Issue2Test improve generation by repeatedly executing and revising candidate tests. My original proposal also focused on iterative execution feedback, but the professor noted that the project should make a concrete modification to a technique rather than primarily reproduce it. The ordinary execution guided revision overlaps Issue2Test. Moreover, a failing candidate alone provides limited evidence that the failure is specific to the condition described in the issue. This project therefore investigates when a generated target test is paired with a minimally modified control test to distinguish trigger specific failures from failures shared by both executions.
+
+Plan for Approach Design
+
+The system will take a GitHub issue and its buggy repository revision as input. It will collect limited source and existing-test context and ask an LLM to generate a pair of nearly identical tests. The target test will contain the condition believed to trigger the reported bug. The control test will remove or minimally alter only that condition while preserving the same setup and tested operation.
+
+Both tests will run on the buggy revision during every iteration. Their combined outcomes will guide revision: if both error or fail similarly, the system will repair their shared setup or test logic; if both pass, it will revise the trigger or oracle; if the control fails but the target passes, it will reconsider the proposed distinction between them. A candidate will be accepted only when the target fails and the control passes. The control is used as diagnostic evidence during generation and is not part of the final output. The accepted target test will then be evaluated on the fixed revision. The official fix will not be shown to the LLM or used as generation feedback.
+
+Plan for Evaluation Design
+
+I will evaluate selected Python issues from SWT-Bench Lite, preferably issues from a small number of repositories to keep setup and cost manageable. I will then compare two configurations using the same model, repository context, attempt limit, and execution environment: an Issue2Test style iterative baseline that revises one candidate using its execution result and the proposed workflow that revises a target/control pair using their differential results. The primary metric will be fail-pass reproduction rate: the final target must fail on the buggy revision and pass on the fixed revision. Secondary metrics will include executable-test rate, false acceptances where an accepted target still fails after the fix, attempts, runtime, token usage, and failure categories. I will also record whether each issue admits a meaningful control and analyze baseline successes gained or lost by the modification.
+
+Expected Outcome
+
+I hypothesize that target/control feedback will reduce false reproductions caused by shared setup, test-logic, and unrelated execution failures, improving overall fail-pass reproduction rate. The approach may be less helpful when an issue has no clear non-triggering control, so applicability will be reported explicitly. Even if the overall fail-pass gain is small, the study will show whether differential execution feedback is more reliable than judging a single failure alone and will identify the bug categories for which this modification is most useful.

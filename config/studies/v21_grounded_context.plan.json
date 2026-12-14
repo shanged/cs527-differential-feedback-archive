@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "study_id": "v21_grounded_context",
+  "validation_profile": "v21",
+  "instance_ids": [
+    "pytest-dev__pytest-5221",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-5495",
+    "pytest-dev__pytest-5692",
+    "pytest-dev__pytest-7168",
+    "pytest-dev__pytest-7373",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-8365"
+  ],
+  "input_bundle_sha256": "502b8fd12f0e76baeeca6139ceabd81cc2ad60818ba3e0ef9aa70db15c87f324"
+}

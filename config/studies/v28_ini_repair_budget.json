@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "study_id": "v28_ini_repair_budget",
+  "validation_profile": "v28",
+  "input_bundle_sha256": "b9b566021df27bd57af1dba743d6b6deece44a692bb884db80f7ce14b3d70e74",
+  "issues": [
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-baseline-v28-20261123T180056Z-ce568842.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-fixed-20261123T180100Z-221df3f7.jsonl",
+        "source_run_sha256": "fb71bb4c3f4059df4d13ba8449e14c26beab42758ebb275689209d0d0951c3dd",
+        "result_sha256": "5f1f642a4610a82eec041b167ff1989867c3170b89d9cf579d4dea54d5463f73"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5221-run-v28-20261123T180142Z-5be8ed03.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5221-0f2b9c0c2d7e47c3.jsonl",
+        "source_run_sha256": "0f2b9c0c2d7e47c32007fba9be1c932856ca0f0b86ef4a283e480e62f60bdeb8",
+        "result_sha256": "0e2eb5eccfe6b0b0b901e7540ea4470c737622ff05e39c315001bf2d0f670ebe"
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5227",
+      "baseline": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5227-baseline-v28-20261123T180224Z-eda00675.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5227-fixed-20261123T180226Z-37a829d2.jsonl",
+        "source_run_sha256": "1365db1dcf88b36385e6e592dff98b6e0e8c2d89149e8f024c5a21cd90443a4b",
+        "result_sha256": "b9ece38c3793d85a7da9993480ddfa3f0da3373866b93f828c73854c16ad8bc4"
+      },
+      "differential": {
+        "run_artifact": "runs/generation/pytest-dev__pytest-5227-run-v28-20261123T180204Z-4829e3c9.json",
+        "result_artifact": "runs/results/pytest-dev__pytest-5227-fixed-20261123T180206Z-4b8c8f87.jsonl",
+        "source_run_sha256": "4952d2f077ce5c33473e9f06c9a8da80dd1d2824a113430ba9746fb6b0e483a5",
+        "result_sha256": "1a068d7c110a3e2f83cf9f6ec12d6ef0614fe8856c6a883d6856ed2552d555ec"
+      }
+    }
+  ]
+}
